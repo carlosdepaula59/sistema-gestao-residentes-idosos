@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Residentes - Plataforma Lar de Idosos</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap');
+
+        :root {
+            --fonte-principal: 'Inter', sans-serif;
+            --fonte-titulo: 'Poppins', sans-serif;
+            --cor-fundo: #f8fafc;
+            --cor-texto: #1a202c;
+            --cor-primaria: #1e40af;
+            --cor-primaria-escura: #1e3a8a;
+            --cor-secundaria: #1e3a8a;
+            --cor-nav: #1e293b;
+            --cor-hover: #3b82f6;
+            --cor-borda: #cbd5e1;
+            --cor-tabela-header: #d1d5db;
+            --cor-perigo: #dc2626;
+            --cor-perigo-escura: #b91c1c;
+        }
+
+        body {
+            font-family: var(--fonte-principal);
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            line-height: 1.6;
+            transition: background 0.3s, color 0.3s;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        body.dark {
+            --cor-fundo: #0f172a;
+            --cor-texto: #e2e8f0;
+            --cor-primaria: #4f46e5;
+            --cor-primaria-escura: #3730a3;
+            --cor-secundaria: #a5b4fc;
+            --cor-nav: #1e293b;
+            --cor-hover: #60a5fa;
+            --cor-borda: #334155;
+            --cor-tabela-header: #374151;
+            --cor-perigo: #f87171;
+            --cor-perigo-escura: #dc2626;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--cor-secundaria), var(--cor-primaria));
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-family: var(--fonte-titulo);
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin: 0;
+        }
+
+        #toggle-theme {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            color: white;
+            font-size: 1.2rem;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        #toggle-theme:hover, #toggle-theme:focus {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(20deg);
+            outline: 2px solid #fff;
+        }
+
+        nav {
+            background-color: var(--cor-nav);
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            padding: 0.8rem 0;
+        }
+        nav a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem;
+            transition: color 0.3s, transform 0.2s;
+        }
+        nav a:hover, nav a:focus {
+            color: var(--cor-hover);
+            transform: scale(1.05);
+            outline: 2px solid var(--cor-hover);
+        }
+
+        main {
+            padding: 2rem 10%;
+            max-width: 1000px;
+            margin: 0 auto;
+            flex-grow: 1;
+        }
+
+        section {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            transition: transform 0.2s, background 0.3s;
+        }
+        body.dark section {
+            background: #1e293b;
+        }
+        section:hover {
+            transform: translateY(-3px);
+        }
+
+        h2, h3 {
+            font-family: var(--fonte-titulo);
+            color: var(--cor-primaria);
+        }
+        h2 {
+            border-bottom: 2px solid var(--cor-primaria);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        form {
+            display: grid;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        label {
+            font-weight: 600;
+        }
+        input, textarea, select {
+            padding: 0.7rem;
+            border-radius: 6px;
+            border: 1px solid var(--cor-borda);
+            font-size: 1rem;
+            width: 100%;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            background-color: white;
+        }
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--cor-primaria);
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+            outline: 2px solid var(--cor-primaria);
+        }
+        body.dark input, body.dark textarea, body.dark select {
+            background-color: #1e293b;
+            color: var(--cor-texto);
+            border-color: var(--cor-borda);
+        }
+
+        button {
+            background-color: var(--cor-primaria);
+            color: white;
+            font-weight: 600;
+            border: none;
+            border-radius: 6px;
+            padding: 0.8rem;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        button:hover, button:focus {
+            background-color: var(--cor-primaria-escura);
+            transform: scale(1.03);
+            outline: 2px solid var(--cor-primaria-escura);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        caption {
+            font-weight: 600;
+            padding: 0.5rem;
+            text-align: left;
+        }
+        th {
+            background-color: var(--cor-tabela-header);
+            text-align: left;
+            padding: 0.9rem;
+            color: var(--cor-texto);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        td {
+            padding: 0.8rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        tr:hover {
+            background-color: #f1f5f9;
+        }
+        body.dark tr:hover {
+            background-color: #334155;
+        }
+        body.dark td {
+            border-bottom-color: #334155;
+        }
+
+        .delete-btn {
+            background-color: var(--cor-perigo);
+            border: none;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            color: white;
+            font-weight: 600;
+            border-radius: 6px;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        .delete-btn:hover, .delete-btn:focus {
+            background-color: var(--cor-perigo-escura);
+            transform: scale(1.05);
+            outline: 2px solid var(--cor-perigo-escura);
+        }
+        .delete-btn:disabled {
+            background-color: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .error-message {
+            color: var(--cor-perigo);
+            font-size: 0.9rem;
+            margin-top: 0.2rem;
+            display: block;
+        }
+
+        .success-message {
+            color: #16a34a;
+            font-size: 0.9rem;
+            margin-top: 0.2rem;
+            display: block;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+
+        #acessibilidade-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--cor-primaria);
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            padding: 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            z-index: 9999;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        #acessibilidade-btn:hover, #acessibilidade-btn:focus {
+            background-color: var(--cor-primaria-escura);
+            transform: scale(1.1);
+            outline: 2px solid var(--cor-primaria-escura);
+        }
+
+        #acessibilidade-menu {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            background: white;
+            border: 2px solid var(--cor-primaria);
+            border-radius: 10px;
+            padding: 10px;
+            display: none;
+            z-index: 10000;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+            min-width: 150px;
+        }
+        body.dark #acessibilidade-menu {
+            background: #1e293b;
+            color: var(--cor-texto);
+        }
+        #acessibilidade-menu button {
+            display: block;
+            width: 100%;
+            margin: 5px 0;
+            padding: 8px;
+            border: none;
+            border-radius: 6px;
+            background-color: var(--cor-primaria);
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        #acessibilidade-menu button:hover, #acessibilidade-menu button:focus {
+            background-color: var(--cor-primaria-escura);
+            transform: scale(1.03);
+            outline: 2px solid var(--cor-primaria-escura);
+        }
+
+        footer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1rem;
+            background-color: var(--cor-fundo);
+            border-top: 1px solid var(--cor-borda);
+        }
+        body.dark footer {
+            background-color: var(--cor-fundo);
+            border-top: 1px solid var(--cor-borda);
+        }
+        #logout-btn {
+            background-color: var(--cor-primaria);
+            color: white;
+            font-weight: 600;
+            border: none;
+            border-radius: 6px;
+            padding: 0.8rem 2rem;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            margin-top: 0.5rem;
+        }
+        #logout-btn:hover, #logout-btn:focus {
+            background-color: var(--cor-primaria-escura);
+            transform: scale(1.03);
+            outline: 2px solid var(--cor-primaria-escura);
+        }
+
+        @media (max-width: 768px) {
+            main {
+                padding: 1.5rem 5%;
+            }
+            header h1 {
+                font-size: 1.5rem;
+            }
+            nav {
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header role="banner">
+        <h1>Cadastro de Residentes</h1>
+        <button id="toggle-theme" aria-label="Alternar para modo escuro">🌙</button>
+    </header>
+
+    <nav role="navigation" aria-label="Menu principal">
+        <a href="inicio.html">Início</a>
+        <a href="cadastro-residentes.html" aria-current="page">Residentes</a>
+        <a href="monitoramento-saude.html">Saúde</a>
+        <a href="atividades.html">Atividades</a>
+        <a href="relatorio-cuidado.html">Relatórios</a>
+        <a href="agenda.html">Agenda</a>
+        <a href="usuario-1.html">Usuários</a>
+    </nav>
+
+    <main role="main">
+        <section id="residents" aria-labelledby="residents-heading">
+            <h2 id="residents-heading">Cadastro de Residentes</h2>
+            <form id="residentForm" role="form" aria-describedby="form-error">
+                <label for="nome">Nome <span aria-hidden="true">*</span></label>
+                <input type="text" id="nome" required aria-required="true" aria-describedby="nome-error">
+                <span id="nome-error" class="error-message" aria-live="polite"></span>
+
+                <label for="data_nascimento">Data de Nascimento <span aria-hidden="true">*</span></label>
+                <input type="date" id="data_nascimento" required aria-required="true" aria-describedby="data-error">
+                <span id="data-error" class="error-message" aria-live="polite"></span>
+
+                <label for="contato">Contato</label>
+                <input type="text" id="contato" aria-describedby="contato-error" placeholder="Ex: (XX) XXXX-XXXX">
+                <span id="contato-error" class="error-message" aria-live="polite"></span>
+
+                <label for="observacoes">Observações</label>
+                <textarea id="observacoes" rows="3" aria-describedby="observacoes-error"></textarea>
+                <span id="observacoes-error" class="error-message" aria-live="polite"></span>
+
+                <button type="submit" aria-label="Cadastrar residente">Cadastrar</button>
+            </form>
+            <div id="form-error" role="alert" aria-live="assertive" class="sr-only"></div>
+            <h3>Lista de Residentes</h3>
+            <table id="residentList" role="table" aria-label="Lista de residentes cadastrados">
+                <caption>Lista de residentes cadastrados</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Nome</th>
+                        <th scope="col">Data de Nascimento</th>
+                        <th scope="col">Contato</th>
+                        <th scope="col">Observações</th>
+                        <th scope="col">Ação</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer role="contentinfo">
+        <p>&copy; Plataforma Lar de Idosos</p>
+        <button id="logout-btn" aria-label="Sair do sistema">Sair</button>
+    </footer>
+
+    <div id="acessibilidade-btn" role="button" aria-label="Opções de acessibilidade" tabindex="0">💅🏻</div>
+    <div id="acessibilidade-menu" role="menu">
+        <button role="menuitem" aria-label="Aumentar tamanho da fonte">A+</button>
+        <button role="menuitem" aria-label="Diminuir tamanho da fonte">A-</button>
+        <button role="menuitem" aria-label="Alternar modo de alto contraste">Contraste</button>
+        <button role="menuitem" aria-label="Ativar leitor de texto">🔊 Ler Texto</button>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        // Importações do Firebase
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+        // Configuração do Firebase - SUBSTITUA PELOS SEUS VALORES REAIS
+        const firebaseConfig = {
+            apiKey: "SUA_API_KEY_AQUI",
+            authDomain: "SEU_PROJETO.firebaseapp.com",
+            projectId: "SEU_PROJECT_ID",
+            storageBucket: "SEU_PROJETO.appspot.com",
+            messagingSenderId: "SEU_SENDER_ID",
+            appId: "SEU_APP_ID"
+        };
+
+        // Inicializar Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // Função para cadastrar residente
+        document.getElementById('residentForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const nome = document.getElementById('nome').value.trim();
+            const dataNascimento = document.getElementById('data_nascimento').value;
+            const contato = document.getElementById('contato').value.trim();
+            const observacoes = document.getElementById('observacoes').value.trim();
+            const formError = document.getElementById('form-error');
+            const nomeError = document.getElementById('nome-error');
+            const dataError = document.getElementById('data-error');
+            const contatoError = document.getElementById('contato-error');
+
+            // Limpar mensagens de erro
+            nomeError.textContent = '';
+            dataError.textContent = '';
+            contatoError.textContent = '';
+            formError.textContent = '';
+
+            let hasError = false;
+
+            // Validações
+            if (!nome) {
+                nomeError.textContent = 'O campo Nome é obrigatório.';
+                hasError = true;
+            }
+
+            if (!dataNascimento) {
+                dataError.textContent = 'O campo Data de Nascimento é obrigatório.';
+                hasError = true;
+            } else {
+                const hoje = new Date();
+                const dataNasc = new Date(dataNascimento);
+                const idade = (hoje - dataNasc) / (1000 * 60 * 60 * 24 * 365.25);
+                
+                if (dataNasc > hoje) {
+                    dataError.textContent = 'A data de nascimento não pode ser futura.';
+                    hasError = true;
+                } else if (idade < 60) { // Ajustado para idosos
+                    dataError.textContent = 'O residente deve ter pelo menos 60 anos.';
+                    hasError = true;
+                }
+            }
+
+            if (contato && !/^\(\d{2}\)\s\d{4,5}-\d{4}$/.test(contato)) {
+                contatoError.textContent = 'Formato de contato inválido. Use XX XXXX-XXXX ou (XX) XXXXX-XXXX.';
+                hasError = true;
+            }
+
+            if (hasError) {
+                formError.textContent = 'Por favor, corrija os erros acima.';
+                return;
+            }
+
+            try {
+                await addDoc(collection(db, 'residentes'), {
+                    nome,
+                    dataNascimento,
+                    contato: contato || null,
+                    observacoes: observacoes || null,
+                    criadoEm: serverTimestamp()
+                });
+                
+                document.getElementById('residentForm').reset();
+                formError.innerHTML = '<span class="success-message">Residente cadastrado com sucesso!</span>';
+                
+                // Limpar mensagem de sucesso após 3 segundos
+                setTimeout(() => {
+                    formError.textContent = '';
+                }, 3000);
+                
+            } catch (error) {
+                console.error('Erro ao cadastrar residente:', error);
+                formError.textContent = 'Erro ao cadastrar residente. Verifique sua conexão e tente novamente.';
+            }
+        });
+
+        // Função para carregar residentes
+        function carregarResidentes() {
+            const tbody = document.querySelector('#residentList tbody');
+            
+            onSnapshot(collection(db, 'residentes'), (snapshot) => {
+                tbody.innerHTML = '';
+                
+                if (snapshot.empty) {
+                    tbody.innerHTML = '<tr><td colspan="5">Nenhum residente cadastrado.</td></tr>';
+                    return;
+                }
+                
+                snapshot.forEach((docSnapshot) => {
+                    const data = docSnapshot.data();
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${data.nome || 'N/A'}</td>
+                        <td>${data.dataNascimento ? new Date(data.dataNascimento).toLocaleDateString('pt-BR') : 'N/A'}</td>
+                        <td>${data.contato || 'N/A'}</td>
+                        <td>${data.observacoes || 'N/A'}</td>
+                        <td>
+                            <button class="delete-btn" data-id="${docSnapshot.id}" 
+                                    aria-label="Excluir residente ${data.nome || 'N/A'}">
+                                Excluir
+                            </button>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                });
+
+                // Adicionar event listeners para botões de excluir
+                document.querySelectorAll('.delete-btn').forEach(button => {
+                    button.addEventListener('click', () => excluirResidente(button.dataset.id));
+                });
+
+            }, (error) => {
+                console.error('Erro ao carregar residentes:', error);
+                const tbody = document.querySelector('#residentList tbody');
+                tbody.innerHTML = '<tr><td colspan="5">Erro ao carregar dados.</td></tr>';
+            });
+        }
+
+        // Função para excluir residente
+        async function excluirResidente(residenteId) {
+            if (!confirm('Tem certeza que deseja excluir este residente? Esta ação não pode ser desfeita.')) {
+                return;
+            }
+
+            try {
+                await deleteDoc(doc(db, 'residentes', residenteId));
+                console.log('Residente excluído com sucesso');
+            } catch (error) {
+                console.error('Erro ao excluir residente:', error);
+                alert('Erro ao excluir residente. Tente novamente.');
+            }
+        }
+
+        // Inicializar carregamento
+        carregarResidentes();
+
+        // Funcionalidades de acessibilidade e tema
+        let tamanhoFonte = 100;
+        let altoContraste = false;
+
+        const toggleButton = document.getElementById('toggle-theme');
+        const acessibilidadeBtn = document.getElementById('acessibilidade-btn');
+        const acessibilidadeMenu = document.getElementById('acessibilidade-menu');
+
+        // Alternar tema
+        function alternarTema() {
+            const isDark = document.body.classList.toggle('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            toggleButton.textContent = isDark ? '☀️' : '🌙';
+            toggleButton.setAttribute('aria-label', isDark ? 'Alternar para modo claro' : 'Alternar para modo escuro');
+        }
+
+        // Carregar tema salvo
+        window.addEventListener('load', () => {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark');
+                toggleButton.textContent = '☀️';
+                toggleButton.setAttribute('aria-label', 'Alternar para modo claro');
+            }
+            carregarResidentes(); // Garantir que carrega após o DOM
+        });
+
+        // Event listeners para tema
+        toggleButton.addEventListener('click', alternarTema);
+        toggleButton.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                alternarTema();
+            }
+        });
+
+        // Acessibilidade menu
+        acessibilidadeBtn.addEventListener('click', () => {
+            acessibilidadeMenu.style.display = acessibilidadeMenu.style.display === 'block' ? 'none' : 'block';
+        });
+
+        acessibilidadeBtn.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                acessibilidadeMenu.style.display = acessibilidadeMenu.style.display === 'block' ? 'none' : 'block';
+            }
+        });
+
+        // Funções de acessibilidade
+        function aumentarFonte() {
+            tamanhoFonte = Math.min(tamanhoFonte + 10, 150);
+            document.body.style.fontSize = tamanhoFonte + '%';
+            localStorage.setItem('fontSize', tamanhoFonte);
+        }
+
+        function diminuirFonte() {
+            tamanhoFonte = Math.max(tamanhoFonte - 10, 80);
+            document.body.style.fontSize = tamanhoFonte + '%';
+            localStorage.setItem('fontSize', tamanhoFonte);
+        }
+
+        function alternarContraste() {
+            altoContraste = !altoContraste;
+            if (altoContraste) {
+                document.body.classList.add('high-contrast');
+                document.documentElement.style.setProperty('--cor-fundo', '#000');
+                document.documentElement.style.setProperty('--cor-texto', '#fff');
+            } else {
+                document.body.classList.remove('high-contrast');
+                // Reset das variáveis CSS
+                document.documentElement.style.removeProperty('--cor-fundo');
+                document.documentElement.style.removeProperty('--cor-texto');
+            }
+            localStorage.setItem('highContrast', altoContraste);
+        }
+
+        function lerTexto() {
+            if ('speechSynthesis' in window) {
+                const texto = document.querySelector('main').innerText;
+                const fala = new SpeechSynthesisUtterance(texto);
+                fala.lang = 'pt-BR';
+                fala.rate = 0.8;
+                window.speechSynthesis.cancel();
+                window.speechSynthesis.speak(fala);
+            } else {
+                alert('Seu navegador não suporta síntese de voz.');
+            }
+        }
+
+        // Event listeners para menu de acessibilidade
+        document.querySelectorAll('#acessibilidade-menu button').forEach((button, index) => {
+            button.addEventListener('click', () => {
+                switch(index) {
+                    case 0: aumentarFonte(); break;
+                    case 1: diminuirFonte(); break;
+                    case 2: alternarContraste(); break;
+                    case 3: lerTexto(); break;
+                }
+                acessibilidadeMenu.style.display = 'none';
+            });
+
+            button.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    switch(index) {
+                        case 0: aumentarFonte(); break;
+                        case 1: diminuirFonte(); break;
+                        case 2: alternarContraste(); break;
+                        case 3: lerTexto(); break;
+                    }
+                    acessibilidadeMenu.style.display = 'none';
+                }
+            });
+        });
+
+        // Carregar configurações de acessibilidade salvas
+        const savedFontSize = localStorage.getItem('fontSize');
+        const savedHighContrast = localStorage.getItem('highContrast');
+        
+        if (savedFontSize) {
+            tamanhoFonte = parseInt(savedFontSize);
+            document.body.style.fontSize = tamanhoFonte + '%';
+        }
+        
+        if (savedHighContrast === 'true') {
+            altoContraste = true;
+            alternarContraste();
+        }
+
+        // Fechar menu ao clicar fora
+        document.addEventListener('click', (e) => {
+            if (!acessibilidadeBtn.contains(e.target) && !acessibilidadeMenu.contains(e.target)) {
+                acessibilidadeMenu.style.display = 'none';
+            }
+        });
+
+        // Logout
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            window.location.href = 'login.html'; // ou sua página de login
+        });
+    </script>
+</body>
+</html>

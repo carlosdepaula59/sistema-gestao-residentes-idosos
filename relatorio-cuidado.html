@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatórios de Cuidados</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap');
+
+        :root {
+            --fonte-principal: 'Inter', sans-serif;
+            --fonte-titulo: 'Poppins', sans-serif;
+            --cor-fundo: #f8fafc;
+            --cor-texto: #1a202c;
+            --cor-primaria: #1e40af;
+            --cor-primaria-escura: #1e3a8a;
+            --cor-secundaria: #1e3a8a;
+            --cor-nav: #1e293b;
+            --cor-hover: #3b82f6;
+            --cor-borda: #cbd5e1;
+            --cor-tabela-header: #d1d5db;
+            --cor-perigo: #dc2626;
+            --cor-perigo-escura: #b91c1c;
+            --cor-sucesso: #10b981;
+        }
+
+        body {
+            font-family: var(--fonte-principal);
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            line-height: 1.6;
+            transition: background 0.3s, color 0.3s;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        body.dark {
+            --cor-fundo: #0f172a;
+            --cor-texto: #e2e8f0;
+            --cor-primaria: #4f46e5;
+            --cor-primaria-escura: #3730a3;
+            --cor-secundaria: #a5b4fc;
+            --cor-nav: #1e293b;
+            --cor-hover: #60a5fa;
+            --cor-borda: #334155;
+            --cor-tabela-header: #374151;
+            --cor-perigo: #f87171;
+            --cor-perigo-escura: #dc2626;
+            --cor-sucesso: #34d399;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--cor-secundaria), var(--cor-primaria));
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-family: var(--fonte-titulo);
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin: 0;
+        }
+
+        #toggle-theme {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            color: white;
+            font-size: 1.2rem;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        #toggle-theme:hover, #toggle-theme:focus {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(20deg);
+            outline: 2px solid #fff;
+        }
+
+        nav {
+            background-color: var(--cor-nav);
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            padding: 0.8rem 0;
+        }
+        nav a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem;
+            transition: color 0.3s, transform 0.2s;
+        }
+        nav a:hover, nav a:focus {
+            color: var(--cor-hover);
+            transform: scale(1.05);
+            outline: 2px solid var(--cor-hover);
+        }
+        nav a[aria-current="page"] {
+            color: var(--cor-hover);
+            font-weight: 700;
+        }
+
+        main {
+            padding: 2rem 10%;
+            max-width: 1000px;
+            margin: 0 auto;
+            flex-grow: 1;
+        }
+
+        section {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            transition: transform 0.2s, background 0.3s;
+            margin-bottom: 2rem;
+        }
+        body.dark section {
+            background: #1e293b;
+        }
+        section:hover {
+            transform: translateY(-3px);
+        }
+
+        h2, h3 {
+            font-family: var(--fonte-titulo);
+            color: var(--cor-primaria);
+        }
+        h2 {
+            border-bottom: 2px solid var(--cor-primaria);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        form {
+            display: grid;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        label {
+            font-weight: 600;
+        }
+        input, select, textarea {
+            padding: 0.7rem;
+            border-radius: 6px;
+            border: 1px solid var(--cor-borda);
+            font-size: 1rem;
+            width: 100%;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            box-sizing: border-box;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--cor-primaria);
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+            outline: none;
+        }
+        body.dark input, body.dark select, body.dark textarea {
+            background-color: #1e293b;
+            color: var(--cor-texto);
+            border-color: var(--cor-borda);
+        }
+
+        button {
+            background-color: var(--cor-primaria);
+            color: white;
+            font-weight: 600;
+            border: none;
+            border-radius: 6px;
+            padding: 0.8rem;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        button:hover:not(:disabled), button:focus:not(:disabled) {
+            background-color: var(--cor-primaria-escura);
+            transform: scale(1.03);
+            outline: 2px solid var(--cor-primaria-escura);
+        }
+        button:disabled {
+            background-color: #94a3b8;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ✅ BOTÕES DE AÇÃO */
+        .btn-view {
+            background-color: #3b82f6;
+            padding: 0.4rem 0.8rem;
+            font-size: 0.85rem;
+            margin-right: 0.5rem;
+        }
+        .btn-view:hover {
+            background-color: #2563eb;
+        }
+        body.dark .btn-view {
+            background-color: #60a5fa;
+        }
+        body.dark .btn-view:hover {
+            background-color: #3b82f6;
+        }
+
+        .btn-delete {
+            background-color: var(--cor-perigo);
+            padding: 0.4rem 0.8rem;
+            font-size: 0.85rem;
+        }
+        .btn-delete:hover {
+            background-color: var(--cor-perigo-escura);
+        }
+        body.dark .btn-delete {
+            background-color: #f87171;
+        }
+        body.dark .btn-delete:hover {
+            background-color: #dc2626;
+        }
+
+        /* ✅ MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        body.dark .modal-content {
+            background-color: #1e293b;
+            color: var(--cor-texto);
+        }
+        .close {
+            position: absolute;
+            right: 1rem;
+            top: 1rem;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--cor-texto);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        caption {
+            font-weight: 600;
+            padding: 0.5rem;
+            text-align: left;
+        }
+        th {
+            background-color: var(--cor-tabela-header);
+            text-align: left;
+            padding: 0.9rem;
+            color: var(--cor-texto);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        td {
+            padding: 0.8rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        tr:hover {
+            background-color: #f1f5f9;
+        }
+        body.dark tr:hover {
+            background-color: #334155;
+        }
+        body.dark td {
+            border-bottom-color: var(--cor-borda);
+        }
+
+        .error-message {
+            color: var(--cor-perigo);
+            font-size: 0.9rem;
+            margin-top: 0.2rem;
+            display: block;
+        }
+
+        .success-message {
+            color: var(--cor-sucesso);
+            font-size: 0.9rem;
+            margin-top: 0.2rem;
+            display: block;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+
+        #acessibilidade-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--cor-primaria);
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            padding: 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            z-index: 9999;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        #acessibilidade-btn:hover, #acessibilidade-btn:focus {
+            background-color: var(--cor-primaria-escura);
+            transform: scale(1.1);
+            outline: 2px solid var(--cor-primaria-escura);
+        }
+
+        #acessibilidade-menu {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            background: white;
+            border: 2px solid var(--cor-primaria);
+            border-radius: 10px;
+            padding: 10px;
+            display: none;
+            z-index: 10000;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+        }
+        body.dark #acessibilidade-menu {
+            background: #1e293b;
+        }
+        #acessibilidade-menu button {
+            display: block;
+            width: 130px;
+            margin: 5px auto;
+            padding: 8px;
+            border: none;
+            border-radius: 6px;
+            background-color: var(--cor-primaria);
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        #acessibilidade-menu button:hover, #acessibilidade-menu button:focus {
+            background-color: var(--cor-primaria-escura);
+            transform: scale(1.03);
+            outline: 2px solid var(--cor-primaria-escura);
+        }
+
+        footer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1rem;
+            background-color: var(--cor-fundo);
+            border-top: 1px solid var(--cor-borda);
+        }
+        #logout-btn {
+            background-color: var(--cor-primaria);
+            color: white;
+            font-weight: 600;
+            border: none;
+            border-radius: 6px;
+            padding: 0.8rem 2rem;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            margin-top: 0.5rem;
+        }
+        #logout-btn:hover, #logout-btn:focus {
+            background-color: var(--cor-primaria-escura);
+            transform: scale(1.03);
+            outline: 2px solid var(--cor-primaria-escura);
+        }
+
+        @media (max-width: 768px) {
+            main {
+                padding: 1.5rem 5%;
+            }
+            header h1 {
+                font-size: 1.5rem;
+            }
+            nav {
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+            button {
+                width: 100%;
+            }
+            .modal-content {
+                width: 95%;
+                margin: 10% auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header role="banner">
+        <h1>Relatórios de Cuidados</h1>
+        <button id="toggle-theme" aria-label="Alternar para modo escuro">🌙</button>
+    </header>
+
+    <nav role="navigation" aria-label="Menu principal">
+        <a href="inicio.html">Início</a>
+        <a href="cadastro-residentes.html">Residentes</a>
+        <a href="monitoramento-saude.html">Saúde</a>
+        <a href="atividades.html">Atividades</a>
+        <a href="relatorio-cuidado.html" aria-current="page">Relatórios</a>
+        <a href="agenda.html">Agenda</a>
+        <a href="usuario-1.html">Usuários</a>
+    </nav>
+
+    <main role="main">
+        <section id="reports" aria-labelledby="reports-heading">
+            <h2 id="reports-heading">Relatórios de Cuidados</h2>
+            <form id="reportFilterForm" role="form" aria-describedby="form-error">
+                <label for="residente">Residente</label>
+                <select id="residente" aria-describedby="residente-error">
+                    <option value="">Carregando residentes...</option>
+                </select>
+                <span id="residente-error" class="error-message"></span>
+
+                <label for="dataInicio">Data Início</label>
+                <input type="date" id="dataInicio" aria-describedby="dataInicio-error">
+                <span id="dataInicio-error" class="error-message"></span>
+
+                <label for="dataFim">Data Fim</label>
+                <input type="date" id="dataFim" aria-describedby="dataFim-error">
+                <span id="dataFim-error" class="error-message"></span>
+
+                <label for="conteudo">Conteúdo do Relatório <span aria-hidden="true">*</span></label>
+                <textarea id="conteudo" rows="5" required aria-required="true" 
+                          aria-describedby="conteudo-error" maxlength="1000" 
+                          placeholder="Digite o conteúdo detalhado do relatório de cuidados..."></textarea>
+                <span id="conteudo-error" class="error-message"></span>
+
+                <button type="submit" aria-label="Salvar relatório">Salvar Relatório</button>
+                <div id="form-error" role="alert" aria-live="polite" class="sr-only"></div>
+            </form>
+
+            <h3>Relatórios Salvos</h3>
+            <table id="reportList">
+                <caption>Lista de relatórios de cuidados</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Residente</th>
+                        <th scope="col">Data Início</th>
+                        <th scope="col">Data Fim</th>
+                        <th scope="col">Conteúdo (Resumo)</th>
+                        <th scope="col">Data Criação</th>
+                        <th scope="col">Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="relatorios-tbody">
+                    <tr><td colspan="6" style="text-align:center; padding: 2rem;">Carregando relatórios...</td></tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <!-- ✅ MODAL PARA VER RELATÓRIO COMPLETO -->
+    <div id="modal-view" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3 id="modal-title">Relatório Completo</h3>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <footer role="contentinfo">
+        <p>&copy; Plataforma Lar de Idosos</p>
+        <button id="logout-btn" aria-label="Sair do sistema">Sair</button>
+    </footer>
+
+    <div id="acessibilidade-btn" role="button" aria-label="Opções de acessibilidade" tabindex="0">💅🏻</div>
+    <div id="acessibilidade-menu" role="menu">
+        <button role="menuitem" aria-label="Aumentar tamanho da fonte">A+</button>
+        <button role="menuitem" aria-label="Diminuir tamanho da fonte">A-</button>
+        <button role="menuitem" aria-label="Alternar modo de alto contraste">Contraste</button>
+        <button role="menuitem" aria-label="Ativar leitor de texto">🔊 Ler Texto</button>
+    </div>
+
+ <script type="module">
+    // Firebase Imports
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, addDoc, onSnapshot, doc, getDoc, serverTimestamp, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // Configuração Firebase
+    const firebaseConfig = {
+        apiKey: "AIzaSyA3xik9ml_8E2lPIEpaLSbaRkpgLTR3pL4",
+        authDomain: "eterna-casa.firebaseapp.com",
+        projectId: "eterna-casa",
+        storageBucket: "eterna-casa.firebasestorage.app",
+        messagingSenderId: "1076915602624",
+        appId: "1:1076915602624:web:5b2048dacbd44549611925"
+    };
+
+    // Inicializar Firebase
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    console.log('🚀 Firebase inicializado - Relatórios!');
+
+    // === ARRAY GLOBAL ===
+    let relatoriosData = [];
+
+    // === FUNÇÕES AUXILIARES ===
+    function mostrarMensagem(texto, tipo = 'sucesso') {
+        const formError = document.getElementById('form-error');
+        formError.textContent = texto;
+        formError.className = tipo === 'erro' ? 'error-message' : 'success-message';
+        formError.classList.remove('sr-only');
+        setTimeout(() => formError.classList.add('sr-only'), 4000);
+    }
+
+    function desabilitarFormulario(estado = true) {
+        const form = document.getElementById('reportFilterForm');
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const inputs = form.querySelectorAll('input, select, textarea');
+        
+        inputs.forEach(input => input.disabled = estado);
+        submitBtn.disabled = estado;
+        submitBtn.textContent = estado ? 'Salvando...' : 'Salvar Relatório';
+    }
+
+    function limparErros() {
+        document.querySelectorAll('.error-message').forEach(el => el.textContent = '');
+    }
+
+    // === MODAL ===
+    function abrirModal(relatorio) {
+        console.log('👁️ Abrindo modal:', relatorio);
+        document.getElementById('modal-title').textContent = `Relatório - ${relatorio.residenteNome || 'Todos'}`;
+        document.getElementById('modal-body').innerHTML = `
+            <p><strong>Residente:</strong> ${relatorio.residenteNome || 'Todos os residentes'}</p>
+            <p><strong>Data Início:</strong> ${relatorio.dataInicio || '-'}</p>
+            <p><strong>Data Fim:</strong> ${relatorio.dataFim || '-'}</p>
+            <p><strong>Data Criação:</strong> ${relatorio.dataCriacao}</p>
+            <hr>
+            <p><strong>Conteúdo Completo:</strong></p>
+            <div style="background: #f3f4f6; padding: 1rem; border-radius: 6px; margin-top: 0.5rem; white-space: pre-wrap; border-left: 4px solid var(--cor-primaria);">
+                ${relatorio.conteudo}
+            </div>
+        `;
+        document.getElementById('modal-view').style.display = 'block';
+    }
+
+    function fecharModal() {
+        document.getElementById('modal-view').style.display = 'none';
+    }
+
+    // === 1. CARREGAR RESIDENTES ✅ CORRIGIDO ===
+    function carregarResidentes() {
+        const select = document.getElementById('residente');
+        if (!select) {
+            console.error('❌ Select residente não encontrado');
+            return;
+        }
+        
+        select.innerHTML = '<option value="">Carregando...</option>';
+        
+        onSnapshot(collection(db, 'residentes'), (snapshot) => {
+            select.innerHTML = '<option value="">Todos os residentes</option>';
+            snapshot.forEach((doc) => {
+                const data = doc.data();
+                const option = document.createElement('option');
+                option.value = doc.id;
+                option.textContent = data.nome || 'Residente sem nome';
+                select.appendChild(option);
+            });
+            console.log('✅ Residentes carregados:', snapshot.size);
+        }, (error) => {
+            console.error('❌ Erro residentes:', error);
+            select.innerHTML = '<option value="">Erro ao carregar</option>';
+        });
+    }
+
+    // === 2. EXCLUIR RELATÓRIO ===
+    window.excluirRelatorio = async function(relatorioId) {
+        console.log('🗑️ Excluindo:', relatorioId);
+        if (!confirm('Excluir este relatório?')) return;
+        
+        try {
+            await deleteDoc(doc(db, 'relatorios-cuidado', relatorioId));
+            mostrarMensagem('✅ Relatório excluído!');
+        } catch (error) {
+            console.error('❌ Erro excluir:', error);
+            mostrarMensagem(`❌ Erro: ${error.message}`, 'erro');
+        }
+    }
+
+    // === 3. SALVAR RELATÓRIO ✅ CORRIGIDO ===
+    function salvarRelatorio(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        limparErros();
+
+        const residenteId = document.getElementById('residente').value;
+        const dataInicio = document.getElementById('dataInicio').value;
+        const dataFim = document.getElementById('dataFim').value;
+        const conteudo = document.getElementById('conteudo').value.trim();
+
+        console.log('💾 Salvando:', { residenteId, dataInicio, dataFim, conteudo });
+
+        let valido = true;
+        if (!conteudo) {
+            document.getElementById('conteudo-error').textContent = 'Conteúdo é obrigatório';
+            valido = false;
+        }
+        if (dataInicio && dataFim && new Date(dataInicio) > new Date(dataFim)) {
+            document.getElementById('dataFim-error').textContent = 'Data fim deve ser posterior à início';
+            valido = false;
+        }
+
+        if (!valido) return;
+
+        desabilitarFormulario(true);
+        addDoc(collection(db, 'relatorios-cuidado'), {
+            residenteId: residenteId || null,
+            dataInicio: dataInicio || null,
+            dataFim: dataFim || null,
+            conteudo,
+            criadoPor: 'admin',
+            criadoEm: serverTimestamp()
+        })
+        .then(() => {
+            document.getElementById('reportFilterForm').reset();
+            mostrarMensagem('✅ Relatório salvo!');
+            console.log('✅ Salvo com sucesso!');
+        })
+        .catch((error) => {
+            console.error('❌ Erro salvar:', error);
+            mostrarMensagem(`❌ Erro: ${error.message}`, 'erro');
+        })
+        .finally(() => {
+            desabilitarFormulario(false);
+        });
+    }
+
+    // === 4. CARREGAR RELATÓRIOS ✅ CORRIGIDO ===
+    function carregarRelatorios() {
+        const tbody = document.getElementById('relatorios-tbody');
+        if (!tbody) return;
+        
+        onSnapshot(collection(db, 'relatorios-cuidado'), async (snapshot) => {
+            console.log('🔄 Recarregando relatórios...');
+            
+            // ✅ REMOVER EVENT LISTENERS ANTIGOS
+            document.querySelectorAll('.btn-view, .btn-delete').forEach(btn => {
+                btn.replaceWith(btn.cloneNode(true));
+            });
+            
+            tbody.innerHTML = '';
+            relatoriosData = [];
+            
+            if (snapshot.empty) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding: 2rem;">Nenhum relatório cadastrado</td></tr>';
+                return;
+            }
+
+            for (let index = 0; index < snapshot.docs.length; index++) {
+                const docSnap = snapshot.docs[index];
+                const data = docSnap.data();
+                
+                // Nome residente
+                let nomeResidente = 'Todos os residentes';
+                if (data.residenteId) {
+                    try {
+                        const residenteDoc = await getDoc(doc(db, 'residentes', data.residenteId));
+                        nomeResidente = residenteDoc.exists() ? (residenteDoc.data().nome || 'N/A') : 'Residente não encontrado';
+                    } catch (e) {
+                        console.error('Erro residente:', e);
+                    }
+                }
+
+                // Data criação
+                let dataCriacao = '-';
+                if (data.criadoEm) {
+                    try {
+                        dataCriacao = data.criadoEm.toDate().toLocaleDateString('pt-BR');
+                    } catch (e) {
+                        console.error('Erro data:', e);
+                    }
+                }
+
+                const relatorioCompleto = {
+                    residenteNome: nomeResidente,
+                    dataInicio: data.dataInicio || '-',
+                    dataFim: data.dataFim || '-',
+                    dataCriacao,
+                    conteudo: data.conteudo || 'N/A'
+                };
+
+                relatoriosData[index] = relatorioCompleto;
+
+                const conteudoResumo = data.conteudo ? 
+                    (data.conteudo.length > 30 ? data.conteudo.substring(0, 30) + '...' : data.conteudo) : 
+                    'N/A';
+
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${nomeResidente}</td>
+                    <td>${relatorioCompleto.dataInicio}</td>
+                    <td>${relatorioCompleto.dataFim}</td>
+                    <td title="${data.conteudo}">${conteudoResumo}</td>
+                    <td>${dataCriacao}</td>
+                    <td>
+                        <button class="btn-view" data-index="${index}">👁️ Ver</button>
+                        <button class="btn-delete" data-id="${docSnap.id}">🗑️ Excluir</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            }
+
+            // ✅ ADICIONAR NOVOS EVENT LISTENERS
+            document.querySelectorAll('.btn-view').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const index = parseInt(e.target.dataset.index);
+                    console.log('👁️ Clique Ver:', index);
+                    abrirModal(relatoriosData[index]);
+                });
+            });
+
+            document.querySelectorAll('.btn-delete').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    console.log('🗑️ Clique Excluir:', e.target.dataset.id);
+                    window.excluirRelatorio(e.target.dataset.id);
+                });
+            });
+
+            console.log('✅ Relatórios carregados:', snapshot.size);
+        }, (error) => {
+            console.error('❌ Erro relatórios:', error);
+            tbody.innerHTML = '<tr><td colspan="6" style="color:red;">Erro ao carregar relatórios</td></tr>';
+        });
+    }
+
+    // === INICIALIZAÇÃO ✅ CORRIGIDA ===
+    document.addEventListener('DOMContentLoaded', () => {
+        console.log('🎯 DOM carregado - Iniciando...');
+        
+        // Form submit
+        document.getElementById('reportFilterForm').addEventListener('submit', salvarRelatorio);
+        
+        // Modal
+        document.querySelector('.close').addEventListener('click', fecharModal);
+        window.addEventListener('click', (e) => {
+            if (e.target.id === 'modal-view') fecharModal();
+        });
+        
+        // Carregar dados
+        carregarResidentes();
+        carregarRelatorios();
+        
+        console.log('✅ Inicialização completa!');
+    });
+
+    // === TEMA E ACESSIBILIDADE ===
+    let tamanhoFonte = 100;
+    const toggleButton = document.getElementById('toggle-theme');
+    
+    function alternarTema() {
+        document.body.classList.toggle('dark');
+        const isDark = document.body.classList.contains('dark');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        toggleButton.textContent = isDark ? '☀️' : '🌙';
+    }
+
+    toggleButton.addEventListener('click', alternarTema);
+    window.addEventListener('load', () => {
+        if (localStorage.getItem('theme') === 'dark') alternarTema();
+    });
+
+    document.getElementById('logout-btn').addEventListener('click', () => {
+        window.location.href = 'usuario1.0.html';
+    });
+
+    // Acessibilidade
+    document.getElementById('acessibilidade-btn').addEventListener('click', () => {
+        const menu = document.getElementById('acessibilidade-menu');
+        menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+    });
+
+    document.querySelectorAll('#acessibilidade-menu button').forEach((btn, index) => {
+        btn.addEventListener('click', () => {
+            switch(index) {
+                case 0: document.body.style.fontSize = `${(tamanhoFonte += 10)}%`; break;
+                case 1: if (tamanhoFonte > 80) document.body.style.fontSize = `${(tamanhoFonte -= 10)}%`; break;
+                case 2: alternarTema(); break;
+                case 3: 
+                    const texto = document.querySelector('main').innerText;
+                    const fala = new SpeechSynthesisUtterance(texto);
+                    fala.lang = 'pt-BR';
+                    speechSynthesis.speak(fala);
+                    break;
+            }
+            document.getElementById('acessibilidade-menu').style.display = 'none';
+        });
+    });
+</script>

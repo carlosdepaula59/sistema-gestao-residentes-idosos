@@ -1,0 +1,406 @@
+<script type="text/javascript">
+        var gk_isXlsx = false;
+        var gk_xlsxFileLookup = {};
+        var gk_fileData = {};
+        function filledCell(cell) {
+          return cell !== '' && cell != null;
+        }
+        function loadFileData(filename) {
+        if (gk_isXlsx && gk_xlsxFileLookup[filename]) {
+            try {
+                var workbook = XLSX.read(gk_fileData[filename], { type: 'base64' });
+                var firstSheetName = workbook.SheetNames[0];
+                var worksheet = workbook.Sheets[firstSheetName];
+
+                // Convert sheet to JSON to filter blank rows
+                var jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1, blankrows: false, defval: '' });
+                // Filter out blank rows (rows where all cells are empty, null, or undefined)
+                var filteredData = jsonData.filter(row => row.some(filledCell));
+
+                // Heuristic to find the header row by ignoring rows with fewer filled cells than the next row
+                var headerRowIndex = filteredData.findIndex((row, index) =>
+                  row.filter(filledCell).length >= filteredData[index + 1]?.filter(filledCell).length
+                );
+                // Fallback
+                if (headerRowIndex === -1 || headerRowIndex > 25) {
+                  headerRowIndex = 0;
+                }
+
+                // Convert filtered JSON back to CSV
+                var csv = XLSX.utils.aoa_to_sheet(filteredData.slice(headerRowIndex)); // Create a new sheet from filtered array of arrays
+                csv = XLSX.utils.sheet_to_csv(csv, { header: 1 });
+                return csv;
+            } catch (e) {
+                console.error(e);
+                return "";
+            }
+        }
+        return gk_fileData[filename] || "";
+        }
+        </script><!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Termos de Privacidade - Casa Eterna</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap');
+
+        :root {
+            --fonte-principal: 'Inter', sans-serif;
+            --fonte-titulo: 'Poppins', sans-serif;
+            --cor-fundo: #f8fafc;
+            --cor-texto: #1a202c;
+            --cor-primaria: #1e40af;
+            --cor-primaria-escura: #1e3a8a;
+            --cor-secundaria: #1e3a8a;
+            --cor-nav: #1e293b;
+            --cor-hover: #3b82f6;
+            --cor-borda: #cbd5e1;
+            --cor-tabela-header: #d1d5db;
+            --cor-perigo: #dc2626;
+            --cor-perigo-escura: #b91c1c;
+        }
+
+        body {
+            font-family: var(--fonte-principal);
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            line-height: 1.6;
+            transition: background 0.3s, color 0.3s;
+            margin: 0;
+        }
+
+        body.dark {
+            --cor-fundo: #0f172a;
+            --cor-texto: #e2e8f0;
+            --cor-primaria: #4f46e5;
+            --cor-primaria-escura: #3730a3;
+            --cor-secundaria: #a5b4fc;
+            --cor-nav: #1e293b;
+            --cor-hover: #60a5fa;
+            --cor-borda: #334155;
+            --cor-tabela-header: #374151;
+            --cor-perigo: #f87171;
+            --cor-perigo-escura: #dc2626;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--cor-secundaria), var(--cor-primaria));
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-family: var(--fonte-titulo);
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin: 0;
+        }
+
+        #toggle-theme {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            color: white;
+            font-size: 1.2rem;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        #toggle-theme:hover, #toggle-theme:focus {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(20deg);
+            outline: 2px solid #fff;
+        }
+
+        nav {
+            background-color: var(--cor-nav);
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            padding: 0.8rem 0;
+        }
+        nav a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem;
+            transition: color 0.3s, transform 0.2s;
+        }
+        nav a:hover, nav a:focus {
+            color: var(--cor-hover);
+            transform: scale(1.05);
+            outline: 2px solid var(--cor-hover);
+        }
+
+        main {
+            padding: 2rem 10%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        section {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            transition: transform 0.2s, background 0.3s;
+        }
+        body.dark section {
+            background: #1e293b;
+        }
+        section:hover {
+            transform: translateY(-3px);
+        }
+
+        h2 {
+            font-family: var(--fonte-titulo);
+            color: var(--cor-primaria);
+            border-bottom: 2px solid var(--cor-primaria);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            margin: 1rem 0;
+            color: var(--cor-texto);
+        }
+
+        footer {
+            background: var(--cor-nav);
+            padding: 1rem;
+            text-align: center;
+            color: #e2e8f0;
+            margin-top: 2rem;
+        }
+        footer a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        footer a:hover, footer a:focus {
+            color: var(--cor-hover);
+            outline: 2px solid var(--cor-hover);
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+
+        #acessibilidade-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--cor-primaria);
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            padding: 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            z-index: 9999;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        #acessibilidade-btn:hover, #acessibilidade-btn:focus {
+            background-color: var(--cor-primaria-escura);
+            transform: scale(1.1);
+            outline: 2px solid var(--cor-primaria-escura);
+        }
+
+        #acessibilidade-menu {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            background: white;
+            border: 2px solid var(--cor-primaria);
+            border-radius: 10px;
+            padding: 10px;
+            display: none;
+            z-index: 10000;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+        }
+        body.dark #acessibilidade-menu {
+            background: #1e293b;
+        }
+        #acessibilidade-menu button {
+            display: block;
+            width: 130px;
+            margin: 5px auto;
+            padding: 8px;
+            border: none;
+            border-radius: 6px;
+            background-color: var(--cor-primaria);
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        #acessibilidade-menu button:hover, #acessibilidade-menu button:focus {
+            background-color: var(--cor-primaria-escura);
+            transform: scale(1.03);
+            outline: 2px solid var(--cor-primaria-escura);
+        }
+
+        @media (max-width: 768px) {
+            main {
+                padding: 1.5rem 5%;
+            }
+            header h1 {
+                font-size: 1.5rem;
+            }
+            nav {
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header role="banner">
+        <h1>Termos de Privacidade - Casa Eterna</h1>
+        <button id="toggle-theme" aria-label="Alternar para modo escuro">🌙</button>
+    </header>
+
+    <nav role="navigation" aria-label="Menu principal">
+        <a href="inicio.html">Início</a>
+        <a href="cadastro-residentes.html">Residentes</a>
+        <a href="monitoramento-saude.html">Saúde</a>
+        <a href="atividades.html">Atividades</a>
+        <a href="relatorio-cuidado.html">Relatórios</a>
+        <a href="agenda.html">Agenda</a>
+        <a href="usuario-1.html">Usuários</a>
+        <a href="lgpd.html" aria-current="page">Privacidade</a>
+    </nav>
+
+    <main role="main">
+        <section aria-labelledby="privacy-heading">
+            <h2 id="privacy-heading">Termos de Privacidade</h2>
+            <p>A Plataforma Casa Eterna valoriza a privacidade e a proteção dos dados pessoais de seus usuários, residentes e familiares. Este Termo de Privacidade tem como objetivo informar como são coletadas, utilizadas, armazenadas e protegidas as informações tratadas no sistema, em conformidade com a Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018 – LGPD).</p>
+            <p>A coleta de dados ocorre com o propósito de facilitar o gerenciamento dos residentes, atividades, saúde, agenda e relatórios de cuidado. As informações podem incluir dados de identificação (como nome, e-mail, função e contato familiar), dados de saúde e observações médicas dos residentes, registros de visitas e atividades, além de dados de acesso e uso do sistema.</p>
+            <p>Os dados coletados são utilizados exclusivamente para gerenciar e acompanhar o cuidado dos residentes, controlar o acesso e a responsabilidade de cada usuário, emitir relatórios administrativos e garantir segurança e melhoria contínua do sistema.</p>
+            <p>As informações são armazenadas em ambiente seguro, utilizando a infraestrutura do Firebase (Google Cloud), que oferece criptografia e controle de acesso restrito. Somente usuários devidamente autorizados, como administradores, cuidadores, médicos e familiares, têm permissão para visualizar ou alterar dados, de acordo com o seu perfil de acesso.</p>
+            <p>Os dados pessoais não são compartilhados com terceiros, exceto quando houver obrigação legal ou mediante consentimento do titular.</p>
+            <p>Os usuários têm o direito de acessar, corrigir e solicitar a exclusão de seus dados, bem como revogar consentimentos e obter informações sobre o tratamento de suas informações. Esses direitos podem ser exercidos mediante solicitação ao responsável pelo sistema.</p>
+            <p>Os dados serão mantidos apenas pelo tempo necessário para o cumprimento de suas finalidades ou conforme exigência legal. Após esse período, serão excluídos ou anonimizados de forma segura.</p>
+            <p>Este Termo poderá ser atualizado periodicamente, sendo a versão mais recente sempre disponibilizada no sistema. Em caso de dúvidas ou solicitações relacionadas à privacidade e ao tratamento de dados, o contato poderá ser feito por meio do e-mail <a href="mailto:contato@lardeidosos.com">contato@lardeidosos.com</a>.</p>
+        </section>
+    </main>
+
+    <footer role="contentinfo">
+        <a href="#" aria-label="Sair do sistema">Sair</a>
+    </footer>
+
+    <div id="acessibilidade-btn" role="button" aria-label="Opções de acessibilidade" tabindex="0">💅🏻</div>
+    <div id="acessibilidade-menu" role="menu">
+        <button role="menuitem" aria-label="Aumentar tamanho da fonte">A+</button>
+        <button role="menuitem" aria-label="Diminuir tamanho da fonte">A-</button>
+        <button role="menuitem" aria-label="Alternar modo de alto contraste">Contraste</button>
+        <button role="menuitem" aria-label="Ativar leitor de texto">🔊 Ler Texto</button>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+        import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyA3xik9ml_8E2lPIEpaLSbaRkpgLTR3pL4",
+            authDomain: "eterna-casa.firebaseapp.com",
+            projectId: "eterna-casa",
+            storageBucket: "eterna-casa.firebasestorage.app",
+            messagingSenderId: "1076915602624",
+            appId: "1:1076915602624:web:5b2048dacbd44549611925",
+            measurementId: "G-TL11ME08LR"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+        const db = getFirestore(app);
+
+        // Acessibilidade
+        const btn = document.getElementById('acessibilidade-btn');
+        const menu = document.getElementById('acessibilidade-menu');
+        let contrasteAtivo = false;
+        let tamanhoFonte = 100;
+
+        btn.addEventListener('click', () => {
+            menu.style.display = menu.style.display === 'none' || menu.style.display === '' ? 'block' : 'none';
+        });
+        btn.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                menu.style.display = menu.style.display === 'none' || menu.style.display === '' ? 'block' : 'none';
+            }
+        });
+
+        function aumentarFonte() {
+            tamanhoFonte += 10;
+            document.body.style.fontSize = tamanhoFonte + '%';
+        }
+
+        function diminuirFonte() {
+            if (tamanhoFonte > 80) tamanhoFonte -= 10;
+            document.body.style.fontSize = tamanhoFonte + '%';
+        }
+
+        function alternarContraste() {
+            contrasteAtivo = !contrasteAtivo;
+            document.body.classList.toggle('alto-contraste', contrasteAtivo);
+            document.body.classList.toggle('dark', contrasteAtivo);
+            const isDark = document.body.classList.contains('dark');
+            document.getElementById('toggle-theme').setAttribute('aria-label', isDark ? 'Alternar para modo claro' : 'Alternar para modo escuro');
+            document.getElementById('toggle-theme').textContent = isDark ? '☀️' : '🌙';
+        }
+
+        function lerTexto() {
+            const texto = document.querySelector('main').innerText;
+            const fala = new SpeechSynthesisUtterance(texto);
+            fala.lang = 'pt-BR';
+            window.speechSynthesis.speak(fala);
+        }
+
+        // Tema claro/escuro
+        document.getElementById('toggle-theme').addEventListener('click', () => {
+            document.body.classList.toggle('dark');
+            const isDark = document.body.classList.contains('dark');
+            document.getElementById('toggle-theme').setAttribute('aria-label', isDark ? 'Alternar para modo claro' : 'Alternar para modo escuro');
+            document.getElementById('toggle-theme').textContent = isDark ? '☀️' : '🌙';
+            if (!isDark) document.body.classList.remove('alto-contraste');
+        });
+
+        document.getElementById('toggle-theme').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                document.body.classList.toggle('dark');
+                const isDark = document.body.classList.contains('dark');
+                document.getElementById('toggle-theme').setAttribute('aria-label', isDark ? 'Alternar para modo claro' : 'Alternar para modo escuro');
+                document.getElementById('toggle-theme').textContent = isDark ? '☀️' : '🌙';
+                if (!isDark) document.body.classList.remove('alto-contraste');
+            }
+        });
+    </script>
+</body>
+</html>

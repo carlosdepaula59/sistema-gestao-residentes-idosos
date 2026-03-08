@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eterna Casa - Login</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      display: flex;
+      height: 100vh;
+    }
+
+    /* Lado esquerdo */
+    .left {
+      width: 40%;
+      background-color: #8fa8ff; /* tom lilás/azul da imagem */
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .left h1 {
+      font-family: "Brush Script MT", cursive;
+      font-size: 2.5rem;
+      margin: 1rem 0;
+    }
+
+    .left p {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      line-height: 1.4rem;
+      letter-spacing: 1px;
+    }
+
+    /* Lado direito */
+    .right {
+      width: 60%;
+      background-color: #eef0ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .form-box {
+      background-color: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+      width: 350px;
+      text-align: center;
+    }
+
+    .form-box img {
+      width: 80px;
+      margin-bottom: 1rem;
+    }
+
+    .form-box h2 {
+      margin-bottom: 1.5rem;
+      font-size: 1.3rem;
+      color: #333;
+    }
+
+    .form-group {
+      text-align: left;
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.3rem;
+      font-weight: bold;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.6rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    .form-box button {
+      margin-top: 1rem;
+      padding: 0.7rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      background-color: #6b7cff;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .form-box button:hover {
+      background-color: #4f5bcc;
+    }
+  </style>
+</head>
+<body>
+  <!-- Lado Esquerdo -->
+  <div class="left">
+    <img src="https://cdn-icons-png.flaticon.com/512/3209/3209265.png" alt="Logo" width="120">
+    <h1>Eterna Casa</h1>
+    <p>Um lar de cuidado, respeito e carinho,<br>
+    onde cada história é valorizada.</p>
+  </div>
+
+  <!-- Lado Direito -->
+  <div class="right">
+    <div class="form-box">
+      <img src="https://cdn-icons-png.flaticon.com/512/3209/3209265.png" alt="Avatar">
+      <h2>Login</h2>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="email">Email:</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="senha">Senha:</label>
+          <input type="password" id="senha" name="senha" required>
+        </div>
+
+        <label>
+  <input type="checkbox" id="aceito" name="aceito" required>
+  Li e aceito a <a href="termos.html" target="_blank">Política de Privacidade</a>
+</label>
+
+        <button type="submit">Entrar</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("loginForm");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault(); // evita recarregar a página
+
+      const email = document.getElementById("email").value;
+      const senha = document.getElementById("senha").value;
+
+      // Senha correta (você pode mudar aqui)
+      const senhaCorreta = "12345";
+      
+      if (senha === senhaCorreta) {
+        window.location.href = "inicio.html"; // Redireciona para a página de cadastro
+      } else {
+        alert("Senha incorreta. Tente novamente!");
+      }
+    });
+  </script>
+</body>
+</html>

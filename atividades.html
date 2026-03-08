@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividades</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap');
+
+        :root {
+            --fonte-principal: 'Inter', sans-serif;
+            --fonte-titulo: 'Poppins', sans-serif;
+            --cor-fundo: #f8fafc;
+            --cor-texto: #1a202c;
+            --cor-primaria: #1e40af;
+            --cor-primaria-escura: #1e3a8a;
+            --cor-secundaria: #1e3a8a;
+            --cor-nav: #1e293b;
+            --cor-hover: #3b82f6;
+            --cor-borda: #cbd5e1;
+            --cor-tabela-header: #d1d5db;
+            --cor-perigo: #dc2626;
+            --cor-perigo-escura: #b91c1c;
+            --cor-sucesso: #10b981;
+        }
+
+        body {
+            font-family: var(--fonte-principal);
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            line-height: 1.6;
+            transition: background 0.3s, color 0.3s;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        body.dark {
+            --cor-fundo: #0f172a;
+            --cor-texto: #e2e8f0;
+            --cor-primaria: #4f46e5;
+            --cor-primaria-escura: #3730a3;
+            --cor-secundaria: #a5b4fc;
+            --cor-nav: #1e293b;
+            --cor-hover: #60a5fa;
+            --cor-borda: #334155;
+            --cor-tabela-header: #374151;
+            --cor-perigo: #f87171;
+            --cor-perigo-escura: #dc2626;
+            --cor-sucesso: #34d399;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--cor-secundaria), var(--cor-primaria));
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-family: var(--fonte-titulo);
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin: 0;
+        }
+
+        #toggle-theme {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            color: white;
+            font-size: 1.2rem;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        #toggle-theme:hover, #toggle-theme:focus {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(20deg);
+            outline: 2px solid #fff;
+        }
+
+        nav {
+            background-color: var(--cor-nav);
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            padding: 0.8rem 0;
+        }
+        nav a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem;
+            transition: color 0.3s, transform 0.2s;
+        }
+        nav a:hover, nav a:focus {
+            color: var(--cor-hover);
+            transform: scale(1.05);
+            outline: 2px solid var(--cor-hover);
+        }
+        nav a[aria-current="page"] {
+            color: var(--cor-hover);
+            font-weight: 700;
+        }
+
+        main {
+            padding: 2rem 10%;
+            max-width: 1000px;
+            margin: 0 auto;
+            flex-grow: 1;
+        }
+
+        section {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            transition: transform 0.2s, background 0.3s;
+            margin-bottom: 2rem;
+        }
+        body.dark section {
+            background: #1e293b;
+        }
+        section:hover {
+            transform: translateY(-3px);
+        }
+
+        h2, h3 {
+            font-family: var(--fonte-titulo);
+            color: var(--cor-primaria);
+        }
+        h2 {
+            border-bottom: 2px solid var(--cor-primaria);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        form {
+            display: grid;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        label {
+            font-weight: 600;
+        }
+        input, textarea, select {
+            padding: 0.7rem;
+            border-radius: 6px;
+            border: 1px solid var(--cor-borda);
+            font-size: 1rem;
+            width: 100%;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            box-sizing: border-box;
+        }
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--cor-primaria);
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+            outline: none;
+        }
+        body.dark input, body.dark textarea, body.dark select {
+            background-color: #1e293b;
+            color: var(--cor-texto);
+            border-color: var(--cor-borda);
+        }
+
+        button {
+            background-color: var(--cor-primaria);
+            color: white;
+            font-weight: 600;
+            border: none;
+            border-radius: 6px;
+            padding: 0.8rem;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        button:hover:not(:disabled), button:focus:not(:disabled) {
+            background-color: var(--cor-primaria-escura);
+            transform: scale(1.03);
+            outline: 2px solid var(--cor-primaria-escura);
+        }
+        button:disabled {
+            background-color: #94a3b8;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        caption {
+            font-weight: 600;
+            padding: 0.5rem;
+            text-align: left;
+        }
+        th {
+            background-color: var(--cor-tabela-header);
+            text-align: left;
+            padding: 0.9rem;
+            color: var(--cor-texto);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        td {
+            padding: 0.8rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        tr:hover {
+            background-color: #f1f5f9;
+        }
+        body.dark tr:hover {
+            background-color: #334155;
+        }
+        body.dark td {
+            border-bottom-color: var(--cor-borda);
+        }
+
+        .delete-btn {
+            background-color: var(--cor-perigo);
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        .error-message {
+            color: var(--cor-perigo);
+            font-size: 0.9rem;
+            margin-top: 0.2rem;
+            display: block;
+        }
+
+        .success-message {
+            color: var(--cor-sucesso);
+            font-size: 0.9rem;
+            margin-top: 0.2rem;
+            display: block;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+
+        #acessibilidade-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--cor-primaria);
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            padding: 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            z-index: 9999;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        #acessibilidade-btn:hover, #acessibilidade-btn:focus {
+            background-color: var(--cor-primaria-escura);
+            transform: scale(1.1);
+            outline: 2px solid var(--cor-primaria-escura);
+        }
+
+        #acessibilidade-menu {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            background: white;
+            border: 2px solid var(--cor-primaria);
+            border-radius: 10px;
+            padding: 10px;
+            display: none;
+            z-index: 10000;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+        }
+        body.dark #acessibilidade-menu {
+            background: #1e293b;
+        }
+        #acessibilidade-menu button {
+            display: block;
+            width: 130px;
+            margin: 5px auto;
+            padding: 8px;
+            border: none;
+            border-radius: 6px;
+            background-color: var(--cor-primaria);
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        #acessibilidade-menu button:hover, #acessibilidade-menu button:focus {
+            background-color: var(--cor-primaria-escura);
+            transform: scale(1.03);
+            outline: 2px solid var(--cor-primaria-escura);
+        }
+
+        footer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1rem;
+            background-color: var(--cor-fundo);
+            border-top: 1px solid var(--cor-borda);
+        }
+        #logout-btn {
+            background-color: var(--cor-primaria);
+            color: white;
+            font-weight: 600;
+            border: none;
+            border-radius: 6px;
+            padding: 0.8rem 2rem;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            margin-top: 0.5rem;
+        }
+        #logout-btn:hover, #logout-btn:focus {
+            background-color: var(--cor-primaria-escura);
+            transform: scale(1.03);
+            outline: 2px solid var(--cor-primaria-escura);
+        }
+
+        @media (max-width: 768px) {
+            main {
+                padding: 1.5rem 5%;
+            }
+            header h1 {
+                font-size: 1.5rem;
+            }
+            nav {
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header role="banner">
+        <h1>Atividades</h1>
+        <button id="toggle-theme" aria-label="Alternar para modo escuro">🌙</button>
+    </header>
+
+    <nav role="navigation" aria-label="Menu principal">
+        <a href="inicio.html" aria-label="Página Inicial">Início</a>
+        <a href="cadastro-residentes.html" aria-label="Cadastro de Residentes">Residentes</a>
+        <a href="monitoramento-saude.html" aria-label="Monitoramento de Saúde">Saúde</a>
+        <a href="atividades.html" aria-current="page" aria-label="Atividades">Atividades</a>
+        <a href="relatorio-cuidado.html" aria-label="Relatórios de Cuidados">Relatórios</a>
+        <a href="agenda.html" aria-label="Agenda de Visitas">Agenda</a>
+        <a href="usuario-1.html" aria-label="Gerenciamento de Usuários">Usuários</a>
+    </nav>
+
+    <main role="main">
+        <section id="cadastro-atividades" aria-labelledby="cadastro-atividades-heading">
+            <h2 id="cadastro-atividades-heading">Cadastro de Atividades</h2>
+            <form id="atividadeForm" role="form" aria-describedby="form-error">
+                <label for="residenteId">Residente <span aria-hidden="true">*</span></label>
+                <select id="residenteId" required aria-required="true" aria-describedby="residente-error">
+                    <option value="">Carregando residentes...</option>
+                </select>
+                <span id="residente-error" class="error-message" role="alert"></span>
+
+                <label for="titulo">Atividade <span aria-hidden="true">*</span></label>
+                <input type="text" id="titulo" required aria-required="true" aria-describedby="titulo-error" 
+                       placeholder="Ex: Fisioterapia">
+                <span id="titulo-error" class="error-message" role="alert"></span>
+
+                <label for="descricao">Descrição <span aria-hidden="true">*</span></label>
+                <textarea id="descricao" required aria-required="true" aria-describedby="descricao-error" 
+                          rows="3" placeholder="Descreva a atividade..."></textarea>
+                <span id="descricao-error" class="error-message" role="alert"></span>
+
+                <label for="agendadaPara">Data e Hora <span aria-hidden="true">*</span></label>
+                <input type="datetime-local" id="agendadaPara" required aria-required="true" 
+                       aria-describedby="agendadaPara-error">
+                <span id="agendadaPara-error" class="error-message" role="alert"></span>
+
+                <button type="submit" aria-label="Cadastrar atividade">Cadastrar Atividade</button>
+                <div id="form-error" role="alert" aria-live="polite" class="sr-only"></div>
+            </form>
+        </section>
+
+        <section id="activityList" aria-labelledby="activityList-heading">
+            <h2 id="activityList-heading">Lista de Atividades</h2>
+            <table role="table">
+                <caption>Atividades Cadastradas</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Residente</th>
+                        <th scope="col">Atividade</th>
+                        <th scope="col">Descrição</th>
+                        <th scope="col">Data e Hora</th>
+                        <th scope="col">Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="atividades-tbody">
+                    <tr><td colspan="5" style="text-align:center; padding: 2rem;">Carregando atividades...</td></tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer role="contentinfo">
+        <p>&copy; Plataforma Lar de Idosos</p>
+        <button id="logout-btn" aria-label="Sair do sistema">Sair</button>
+    </footer>
+
+    <div id="acessibilidade-btn" role="button" aria-label="Opções de acessibilidade" tabindex="0">💅🏻</div>
+    <div id="acessibilidade-menu" role="menu">
+        <button role="menuitem" aria-label="Aumentar tamanho da fonte">A+</button>
+        <button role="menuitem" aria-label="Diminuir tamanho da fonte">A-</button>
+        <button role="menuitem" aria-label="Alternar modo de alto contraste">Contraste</button>
+        <button role="menuitem" aria-label="Ativar leitor de texto">🔊 Ler Texto</button>
+    </div>
+
+    <script type="module">
+        // Firebase Imports
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getFirestore, collection, addDoc, onSnapshot, doc, getDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        // Configuração Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyA3xik9ml_8E2lPIEpaLSbaRkpgLTR3pL4",
+            authDomain: "eterna-casa.firebaseapp.com",
+            projectId: "eterna-casa",
+            storageBucket: "eterna-casa.firebasestorage.app",
+            messagingSenderId: "1076915602624",
+            appId: "1:1076915602624:web:5b2048dacbd44549611925"
+        };
+
+        // Inicializar Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        console.log('🚀 Firebase inicializado com sucesso!');
+
+        // === FUNÇÕES AUXILIARES ===
+        function mostrarMensagem(texto, tipo = 'sucesso') {
+            const formError = document.getElementById('form-error');
+            formError.textContent = texto;
+            formError.className = tipo === 'erro' ? 'error-message' : 'success-message';
+            formError.classList.remove('sr-only');
+            
+            // Auto-esconder após 4 segundos
+            setTimeout(() => formError.classList.add('sr-only'), 4000);
+        }
+
+        function desabilitarFormulario(estado = true) {
+            const form = document.getElementById('atividadeForm');
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const inputs = form.querySelectorAll('input, select, textarea');
+            
+            inputs.forEach(input => input.disabled = estado);
+            submitBtn.disabled = estado;
+            submitBtn.textContent = estado ? 'Salvando...' : 'Cadastrar Atividade';
+        }
+
+        // === 1. PREENCHER SELECT DE RESIDENTES ===
+        function preencherSelectResidentes() {
+            const select = document.getElementById('residenteId');
+            
+            onSnapshot(collection(db, 'residentes'), (snapshot) => {
+                select.innerHTML = '<option value="">Selecione um residente</option>';
+                
+                if (snapshot.empty) {
+                    select.innerHTML += '<option value="" disabled>Nenhum residente cadastrado</option>';
+                    return;
+                }
+                
+                snapshot.forEach((doc) => {
+                    const data = doc.data();
+                    const option = document.createElement('option');
+                    option.value = doc.id;
+                    option.textContent = data.nome || 'Residente sem nome';
+                    select.appendChild(option);
+                });
+                
+                console.log('✅ Residentes carregados:', snapshot.size);
+            }, (error) => {
+                console.error('❌ Erro residentes:', error);
+                select.innerHTML = '<option value="">Erro ao carregar</option>';
+                mostrarMensagem('Erro ao carregar residentes', 'erro');
+            });
+        }
+
+        // === 2. CADASTRAR ATIVIDADE ===
+        document.getElementById('atividadeForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const residenteId = formData.get('residenteId');
+            const titulo = formData.get('titulo')?.trim();
+            const descricao = formData.get('descricao')?.trim();
+            const agendadaPara = formData.get('agendadaPara');
+
+            // Limpar mensagens anteriores
+            document.querySelectorAll('.error-message').forEach(el => el.textContent = '');
+
+            // Validações
+            let valido = true;
+            if (!residenteId) {
+                document.getElementById('residente-error').textContent = 'Selecione um residente';
+                valido = false;
+            }
+            if (!titulo) {
+                document.getElementById('titulo-error').textContent = 'Título é obrigatório';
+                valido = false;
+            }
+            if (!descricao) {
+                document.getElementById('descricao-error').textContent = 'Descrição é obrigatória';
+                valido = false;
+            }
+            if (!agendadaPara) {
+                document.getElementById('agendadaPara-error').textContent = 'Data e hora são obrigatórias';
+                valido = false;
+            }
+
+            if (!valido) return;
+
+            // Desabilitar formulário
+            desabilitarFormulario(true);
+
+            try {
+                // ✅ SALVAR NO FIREBASE
+                const docRef = await addDoc(collection(db, 'atividades'), {
+                    residenteId,
+                    titulo,
+                    descricao,
+                    agendadaPara: new Date(agendadaPara).toISOString(),
+                    criadoPor: 'admin', // TODO: Substituir por usuário logado
+                    criadoEm: serverTimestamp()
+                });
+
+                console.log('✅ Atividade salva com ID:', docRef.id);
+                
+                // Reset form
+                e.target.reset();
+                mostrarMensagem('✅ Atividade cadastrada com sucesso!');
+                
+            } catch (error) {
+                console.error('❌ Erro ao salvar:', error);
+                mostrarMensagem(`❌ Erro: ${error.message}`, 'erro');
+            } finally {
+                desabilitarFormulario(false);
+            }
+        });
+
+        // === 3. EXCLUIR ATIVIDADE ===
+        async function excluirAtividade(atividadeId, titulo) {
+            if (!confirm(`Excluir "${titulo}"?`)) return;
+
+            try {
+                await deleteDoc(doc(db, 'atividades', atividadeId));
+                mostrarMensagem('✅ Atividade excluída!');
+                console.log('✅ Excluída:', atividadeId);
+            } catch (error) {
+                console.error('❌ Erro excluir:', error);
+                mostrarMensagem(`❌ Erro: ${error.message}`, 'erro');
+            }
+        }
+
+        // === 4. CARREGAR ATIVIDADES ===
+        function carregarAtividades() {
+            const tbody = document.getElementById('atividades-tbody');
+            
+            onSnapshot(collection(db, 'atividades'), async (snapshot) => {
+                tbody.innerHTML = '';
+                
+                if (snapshot.empty) {
+                    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding: 2rem;">Nenhuma atividade cadastrada</td></tr>';
+                    return;
+                }
+
+                for (const docSnap of snapshot.docs) {
+                    const data = docSnap.data();
+                    
+                    // Buscar nome residente
+                    let nomeResidente = 'Carregando...';
+                    try {
+                        const residenteDoc = await getDoc(doc(db, 'residentes', data.residenteId));
+                        nomeResidente = residenteDoc.exists() ? 
+                            (residenteDoc.data().nome || 'N/A') : 'Residente não encontrado';
+                    } catch (e) {
+                        nomeResidente = 'Erro';
+                    }
+
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${nomeResidente}</td>
+                        <td>${data.titulo || 'N/A'}</td>
+                        <td>${data.descricao || 'N/A'}</td>
+                        <td>${data.agendadaPara ? 
+                            new Date(data.agendadaPara).toLocaleString('pt-BR') : 'N/A'}</td>
+                        <td>
+                            <button class="delete-btn" data-id="${docSnap.id}" 
+                                    data-titulo="${data.titulo}">
+                                Excluir
+                            </button>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                }
+
+                // Event listeners para botões excluir
+                document.querySelectorAll('.delete-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        excluirAtividade(btn.dataset.id, btn.dataset.titulo);
+                    });
+                });
+
+                console.log('✅ Atividades carregadas:', snapshot.size);
+            }, (error) => {
+                console.error('❌ Erro carregar atividades:', error);
+                tbody.innerHTML = `<tr><td colspan="5">Erro: ${error.message}</td></tr>`;
+            });
+        }
+
+        // === 5. ACESSIBILIDADE E TEMA ===
+        let tamanhoFonte = 100;
+
+        // Toggle Tema
+        const toggleButton = document.getElementById('toggle-theme');
+        function alternarTema() {
+            document.body.classList.toggle('dark');
+            const isDark = document.body.classList.contains('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            toggleButton.textContent = isDark ? '☀️' : '🌙';
+            toggleButton.setAttribute('aria-label', isDark ? 'Alternar para modo claro' : 'Alternar para modo escuro');
+        }
+
+        // Carregar tema salvo
+        window.addEventListener('load', () => {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') alternarTema();
+        });
+
+        toggleButton.addEventListener('click', alternarTema);
+
+        // Acessibilidade Menu
+        const acessibilidadeBtn = document.getElementById('acessibilidade-btn');
+        const acessibilidadeMenu = document.getElementById('acessibilidade-menu');
+
+        acessibilidadeBtn.addEventListener('click', () => {
+            acessibilidadeMenu.style.display = acessibilidadeMenu.style.display === 'block' ? 'none' : 'block';
+        });
+
+        // Botões acessibilidade
+        document.querySelectorAll('#acessibilidade-menu button').forEach((btn, index) => {
+            btn.addEventListener('click', () => {
+                switch(index) {
+                    case 0: document.body.style.fontSize = `${(tamanhoFonte += 10)}%`; break;
+                    case 1: if (tamanhoFonte > 80) document.body.style.fontSize = `${(tamanhoFonte -= 10)}%`; break;
+                    case 2: alternarTema(); break;
+                    case 3: 
+                        const texto = document.querySelector('main').innerText;
+                        const fala = new SpeechSynthesisUtterance(texto);
+                        fala.lang = 'pt-BR';
+                        speechSynthesis.speak(fala);
+                        break;
+                }
+                acessibilidadeMenu.style.display = 'none';
+            });
+        });
+
+        // Logout
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            window.location.href = 'usuario1.0.html';
+        });
+
+        // === INICIALIZAÇÃO ===
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('🎯 INICIANDO APLICAÇÃO ATIVIDADES');
+            preencherSelectResidentes();
+            carregarAtividades();
+            console.log('✅ Inicialização completa!');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Política de Privacidade - Plataforma Lar de Idosos</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap');
+
+        :root {
+            --fonte-principal: 'Inter', sans-serif;
+            --fonte-titulo: 'Poppins', sans-serif;
+            --cor-fundo: #f8fafc;
+            --cor-texto: #1a202c;
+            --cor-primaria: #1e40af;
+            --cor-primaria-escura: #1e3a8a;
+            --cor-secundaria: #1e3a8a;
+            --cor-hover: #3b82f6;
+            --cor-borda: #cbd5e1;
+            --cor-tabela-header: #d1d5db;
+            --cor-perigo: #dc2626;
+            --cor-perigo-escura: #b91c1c;
+        }
+
+        body {
+            font-family: var(--fonte-principal);
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            line-height: 1.6;
+            transition: background 0.3s, color 0.3s;
+            margin: 0;
+        }
+
+        body.dark {
+            --cor-fundo: #0f172a;
+            --cor-texto: #e2e8f0;
+            --cor-primaria: #4f46e5;
+            --cor-primaria-escura: #3730a3;
+            --cor-secundaria: #a5b4fc;
+            --cor-hover: #60a5fa;
+            --cor-borda: #334155;
+            --cor-tabela-header: #374151;
+            --cor-perigo: #f87171;
+            --cor-perigo-escura: #dc2626;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--cor-secundaria), var(--cor-primaria));
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-family: var(--fonte-titulo);
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin: 0;
+        }
+
+        #toggle-theme {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            color: white;
+            font-size: 1.2rem;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        #toggle-theme:hover, #toggle-theme:focus {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(20deg);
+            outline: 2px solid #fff;
+        }
+
+        main {
+            padding: 2rem 10%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        section {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            transition: transform 0.2s, background 0.3s;
+            margin-bottom: 1rem;
+        }
+        body.dark section {
+            background: #1e293b;
+        }
+        section:hover {
+            transform: translateY(-3px);
+        }
+
+        h2 {
+            font-family: var(--fonte-titulo);
+            color: var(--cor-primaria);
+            border-bottom: 2px solid var(--cor-primaria);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            margin: 0.5rem 0;
+            color: var(--cor-texto);
+        }
+
+        .consent-box {
+            border-top: 1px solid var(--cor-borda);
+            padding-top: 1rem;
+            margin-top: 2rem;
+            text-align: center;
+        }
+        .consent-box label {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        .consent-box input {
+            margin: 0;
+        }
+        .consent-box button {
+            margin-top: 1rem;
+            padding: 0.8rem 1.2rem;
+            background-color: var(--cor-primaria);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        .consent-box button:hover, .consent-box button:focus {
+            background-color: var(--cor-primaria-escura);
+            transform: scale(1.03);
+            outline: 2px solid var(--cor-primaria-escura);
+        }
+        .consent-box button:disabled {
+            background-color: #94a3b8;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .alert {
+            color: var(--cor-perigo);
+            font-weight: 600;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        footer {
+            background: var(--cor-tabela-header);
+            padding: 1rem;
+            text-align: center;
+            color: var(--cor-texto);
+            margin-top: 2rem;
+        }
+        footer a {
+            color: var(--cor-primaria);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        footer a:hover, footer a:focus {
+            color: var(--cor-hover);
+            outline: 2px solid var(--cor-hover);
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+
+        #acessibilidade-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--cor-primaria);
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            padding: 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            z-index: 9999;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        #acessibilidade-btn:hover, #acessibilidade-btn:focus {
+            background-color: var(--cor-primaria-escura);
+            transform: scale(1.1);
+            outline: 2px solid var(--cor-primaria-escura);
+        }
+
+        #acessibilidade-menu {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            background: white;
+            border: 2px solid var(--cor-primaria);
+            border-radius: 10px;
+            padding: 10px;
+            display: none;
+            z-index: 10000;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+        }
+        body.dark #acessibilidade-menu {
+            background: #1e293b;
+        }
+        #acessibilidade-menu button {
+            display: block;
+            width: 130px;
+            margin: 5px auto;
+            padding: 8px;
+            border: none;
+            border-radius: 6px;
+            background-color: var(--cor-primaria);
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        #acessibilidade-menu button:hover, #acessibilidade-menu button:focus {
+            background-color: var(--cor-primaria-escura);
+            transform: scale(1.03);
+            outline: 2px solid var(--cor-primaria-escura);
+        }
+
+        @media (max-width: 768px) {
+            main {
+                padding: 1.5rem 5%;
+            }
+            header h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header role="banner">
+        <h1>Política de Privacidade</h1>
+        <button id="toggle-theme" aria-label="Alternar para modo escuro">🌙</button>
+    </header>
+
+    <main role="main">
+        <section aria-labelledby="intro-heading">
+            <h2 id="intro-heading" class="sr-only">Introdução</h2>
+            <p>A Plataforma Lar de Idosos valoriza a privacidade e a proteção dos dados pessoais de usuários, residentes e familiares. Esta política descreve como são coletadas, utilizadas, armazenadas e protegidas as informações tratadas no sistema, em conformidade com a Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018 – LGPD).</p>
+        </section>
+
+        <section aria-labelledby="coleta-heading">
+            <h2 id="coleta-heading">Coleta de Dados</h2>
+            <p>A coleta de dados ocorre com o propósito de facilitar o gerenciamento dos residentes, atividades, saúde, agenda e relatórios de cuidado. As informações coletadas podem incluir dados de identificação, dados de contato, dados de saúde e observações médicas, registros de visitas e atividades, além de logs de acesso e uso do sistema.</p>
+        </section>
+
+        <section aria-labelledby="finalidade-heading">
+            <h2 id="finalidade-heading">Finalidade do Tratamento</h2>
+            <p>Os dados são utilizados para gerenciar e acompanhar o cuidado dos residentes, controlar responsabilidades e acessos dos usuários, emitir relatórios administrativos, realizar auditoria e promover melhorias no sistema. O tratamento é realizado apenas para finalidades legítimas, explícitas e informadas ao titular.</p>
+        </section>
+
+        <section aria-labelledby="base-legal-heading">
+            <h2 id="base-legal-heading">Base Legal e Consentimento</h2>
+            <p>Quando aplicável, o tratamento dos dados pessoais será realizado mediante consentimento do titular. Outras bases legais poderão ser adotadas conforme a necessidade do tratamento, incluindo cumprimento de obrigação legal, execução de contrato ou proteção da vida e da saúde do titular.</p>
+        </section>
+
+        <section aria-labelledby="armazenamento-heading">
+            <h2 id="armazenamento-heading">Armazenamento e Segurança</h2>
+            <p>As informações são armazenadas em ambiente seguro na infraestrutura do Firebase (Google Cloud), que oferece medidas de segurança técnicas e administrativas, incluindo criptografia em trânsito e em repouso e controle de acesso. Acesso a dados pessoais sensíveis é restrito a usuários autorizados, conforme seu perfil funcional.</p>
+        </section>
+
+        <section aria-labelledby="compartilhamento-heading">
+            <h2 id="compartilhamento-heading">Compartilhamento de Dados</h2>
+            <p>Os dados pessoais não são compartilhados com terceiros, exceto quando necessário para cumprir obrigação legal, em resposta a ordem judicial, ou mediante consentimento específico do titular. Quando houver compartilhamento, serão adotadas salvaguardas contratuais e técnicas adequadas.</p>
+        </section>
+
+        <section aria-labelledby="direitos-heading">
+            <h2 id="direitos-heading">Direitos dos Titulares</h2>
+            <p>Os titulares dos dados têm direito de acessar, corrigir, atualizar e solicitar a exclusão ou anonimização de seus dados. Também possuem direito de portar informações, revogar consentimento e obter informações sobre o tratamento realizado. Solicitações relacionadas a direitos deverão ser encaminhadas ao responsável pelo sistema, que responderá nos prazos previstos na legislação.</p>
+        </section>
+
+        <section aria-labelledby="retencao-heading">
+            <h2 id="retencao-heading">Retenção e Eliminação</h2>
+            <p>Os dados serão retidos somente pelo tempo necessário ao cumprimento das finalidades informadas ou enquanto houver obrigação legal que imponha sua conservação. Após o término do período de retenção aplicável, os dados serão eliminados ou anonimizados de forma segura.</p>
+        </section>
+
+        <section aria-labelledby="atualizacoes-heading">
+            <h2 id="atualizacoes-heading">Atualizações desta Política</h2>
+            <p>Esta Política de Privacidade pode ser atualizada periodicamente. A versão mais recente estará disponível na plataforma e recomendamos que os usuários consultem este documento regularmente.</p>
+        </section>
+
+        <section aria-labelledby="contato-heading">
+            <h2 id="contato-heading">Contato</h2>
+            <p>Em caso de dúvidas ou solicitações relativas à privacidade e ao tratamento de dados, entre em contato com o responsável pelo tratamento de dados por meio do e-mail: <a href="mailto:contato@lardeidosos.com" aria-label="Enviar e-mail para contato">contato@lardeidosos.com</a></p>
+        </section>
+
+        <div class="consent-box" aria-labelledby="consent-heading">
+            <h2 id="consent-heading" class="sr-only">Consentimento</h2>
+            <label for="acceptPolicy"><input type="checkbox" id="acceptPolicy" aria-describedby="alertMsg"> Li e aceito a Política de Privacidade</label>
+            <button id="continueBtn" disabled aria-label="Continuar após aceitar a política de privacidade">Continuar</button>
+            <div id="alertMsg" class="alert" role="alert" aria-live="polite"></div>
+        </div>
+    </main>
+
+    <footer role="contentinfo">
+        <p>&copy; Plataforma Lar de Idosos</p>
+        <a href="#" aria-label="Sair do sistema">Sair</a>
+    </footer>
+
+    <div id="acessibilidade-btn" role="button" aria-label="Opções de acessibilidade" tabindex="0">💅🏻</div>
+    <div id="acessibilidade-menu" role="menu">
+        <button role="menuitem" aria-label="Aumentar tamanho da fonte">A+</button>
+        <button role="menuitem" aria-label="Diminuir tamanho da fonte">A-</button>
+        <button role="menuitem" aria-label="Alternar modo de alto contraste">Contraste</button>
+        <button role="menuitem" aria-label="Ativar leitor de texto">🔊 Ler Texto</button>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+        import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyA3xik9ml_8E2lPIEpaLSbaRkpgLTR3pL4",
+            authDomain: "eterna-casa.firebaseapp.com",
+            projectId: "eterna-casa",
+            storageBucket: "eterna-casa.firebasestorage.app",
+            messagingSenderId: "1076915602624",
+            appId: "1:1076915602624:web:5b2048dacbd44549611925",
+            measurementId: "G-TL11ME08LR"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+        const db = getFirestore(app);
+
+        // Consentimento
+        const checkbox = document.getElementById('acceptPolicy');
+        const button = document.getElementById('continueBtn');
+        const alertMsg = document.getElementById('alertMsg');
+
+        checkbox.addEventListener('change', () => {
+            button.disabled = !checkbox.checked;
+            alertMsg.style.display = checkbox.checked ? 'none' : 'block';
+            alertMsg.textContent = checkbox.checked ? '' : 'Você deve aceitar a Política de Privacidade antes de acessar o sistema.';
+        });
+
+        button.addEventListener('click', () => {
+            if (!checkbox.checked) {
+                alertMsg.style.display = 'block';
+                alertMsg.textContent = 'Você deve aceitar a Política de Privacidade antes de acessar o sistema.';
+                return;
+            }
+            alertMsg.style.display = 'block';
+            alertMsg.textContent = 'Obrigado por aceitar a Política de Privacidade.';
+            setTimeout(() => {
+                window.location.href = "usuario1.0.html";
+            }, 1000);
+        });
+
+        button.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                if (!checkbox.checked) {
+                    alertMsg.style.display = 'block';
+                    alertMsg.textContent = 'Você deve aceitar a Política de Privacidade antes de acessar o sistema.';
+                    return;
+                }
+                alertMsg.style.display = 'block';
+                alertMsg.textContent = 'Obrigado por aceitar a Política de Privacidade.';
+                setTimeout(() => {
+                    window.location.href = "login.html";
+                }, 1000);
+            }
+        });
+
+        // Tema claro/escuro
+        document.getElementById('toggle-theme').addEventListener('click', () => {
+            document.body.classList.toggle('dark');
+            const isDark = document.body.classList.contains('dark');
+            document.getElementById('toggle-theme').setAttribute('aria-label', isDark ? 'Alternar para modo claro' : 'Alternar para modo escuro');
+            document.getElementById('toggle-theme').textContent = isDark ? '☀️' : '🌙';
+        });
+
+        document.getElementById('toggle-theme').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                document.body.classList.toggle('dark');
+                const isDark = document.body.classList.contains('dark');
+                document.getElementById('toggle-theme').setAttribute('aria-label', isDark ? 'Alternar para modo claro' : 'Alternar para modo escuro');
+                document.getElementById('toggle-theme').textContent = isDark ? '☀️' : '🌙';
+            }
+        });
+
+        // Acessibilidade
+        const btn = document.getElementById('acessibilidade-btn');
+        const menu = document.getElementById('acessibilidade-menu');
+        let contrasteAtivo = false;
+        let tamanhoFonte = 100;
+
+        btn.addEventListener('click', () => {
+            menu.style.display = menu.style.display === 'none' || menu.style.display === '' ? 'block' : 'none';
+        });
+
+        btn.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                menu.style.display = menu.style.display === 'none' || menu.style.display === '' ? 'block' : 'none';
+            }
+        });
+
+        function aumentarFonte() {
+            tamanhoFonte += 10;
+            document.body.style.fontSize = tamanhoFonte + '%';
+        }
+
+        function diminuirFonte() {
+            if (tamanhoFonte > 80) tamanhoFonte -= 10;
+            document.body.style.fontSize = tamanhoFonte + '%';
+        }
+
+        function alternarContraste() {
+            contrasteAtivo = !contrasteAtivo;
+            document.body.classList.toggle('alto-contraste', contrasteAtivo);
+            document.body.classList.toggle('dark', contrasteAtivo);
+            const isDark = document.body.classList.contains('dark');
+            document.getElementById('toggle-theme').setAttribute('aria-label', isDark ? 'Alternar para modo claro' : 'Alternar para modo escuro');
+            document.getElementById('toggle-theme').textContent = isDark ? '☀️' : '🌙';
+        }
+
+        function lerTexto() {
+            const texto = document.querySelector('main').innerText;
+            const fala = new SpeechSynthesisUtterance(texto);
+            fala.lang = 'pt-BR';
+            window.speechSynthesis.speak(fala);
+        }
+
+        // Associar funções aos botões de acessibilidade
+        document.querySelectorAll('#acessibilidade-menu button').forEach((button, index) => {
+            button.addEventListener('click', () => {
+                if (index === 0) aumentarFonte();
+                else if (index === 1) diminuirFonte();
+                else if (index === 2) alternarContraste();
+                else if (index === 3) lerTexto();
+            });
+            button.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    if (index === 0) aumentarFonte();
+                    else if (index === 1) diminuirFonte();
+                    else if (index === 2) alternarContraste();
+                    else if (index === 3) lerTexto();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

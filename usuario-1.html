@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciamento de Usuários</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap');
+
+        :root {
+            --fonte-principal: 'Inter', sans-serif;
+            --fonte-titulo: 'Poppins', sans-serif;
+            --cor-fundo: #f8fafc;
+            --cor-texto: #1a202c;
+            --cor-primaria: #1e40af;
+            --cor-primaria-escura: #1e3a8a;
+            --cor-secundaria: #1e3a8a;
+            --cor-nav: #1e293b;
+            --cor-hover: #3b82f6;
+            --cor-borda: #cbd5e1;
+            --cor-tabela-header: #d1d5db;
+            --cor-perigo: #dc2626;
+            --cor-perigo-escura: #b91c1c;
+        }
+
+        body {
+            font-family: var(--fonte-principal);
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            line-height: 1.6;
+            transition: background 0.3s, color 0.3s;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        body.dark {
+            --cor-fundo: #0f172a;
+            --cor-texto: #e2e8f0;
+            --cor-primaria: #4f46e5;
+            --cor-primaria-escura: #3730a3;
+            --cor-secundaria: #a5b4fc;
+            --cor-nav: #1e293b;
+            --cor-hover: #60a5fa;
+            --cor-borda: #334155;
+            --cor-tabela-header: #374151;
+            --cor-perigo: #f87171;
+            --cor-perigo-escura: #dc2626;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--cor-secundaria), var(--cor-primaria));
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-family: var(--fonte-titulo);
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin: 0;
+        }
+
+        #toggle-theme {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            color: white;
+            font-size: 1.2rem;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        #toggle-theme:hover, #toggle-theme:focus {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(20deg);
+            outline: 2px solid #fff;
+        }
+
+        nav {
+            background-color: var(--cor-nav);
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            padding: 0.8rem 0;
+        }
+        nav a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem;
+            transition: color 0.3s, transform 0.2s;
+        }
+        nav a:hover, nav a:focus {
+            color: var(--cor-hover);
+            transform: scale(1.05);
+            outline: 2px solid var(--cor-hover);
+        }
+
+        main {
+            padding: 2rem 10%;
+            max-width: 1000px;
+            margin: 0 auto;
+            flex-grow: 1;
+        }
+
+        section {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            transition: transform 0.2s, background 0.3s;
+        }
+        body.dark section {
+            background: #1e293b;
+        }
+        section:hover {
+            transform: translateY(-3px);
+        }
+
+        h2, h3 {
+            font-family: var(--fonte-titulo);
+            color: var(--cor-primaria);
+        }
+        h2 {
+            border-bottom: 2px solid var(--cor-primaria);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        form {
+            display: grid;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        label {
+            font-weight: 600;
+        }
+        input, select {
+            padding: 0.7rem;
+            border-radius: 6px;
+            border: 1px solid var(--cor-borda);
+            font-size: 1rem;
+            width: 100%;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        input:focus, select:focus {
+            border-color: var(--cor-primaria);
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+            outline: 2px solid var(--cor-primaria);
+        }
+        body.dark input, body.dark select {
+            background-color: #1e293b;
+            color: var(--cor-texto);
+        }
+
+        button {
+            background-color: var(--cor-primaria);
+            color: white;
+            font-weight: 600;
+            border: none;
+            border-radius: 6px;
+            padding: 0.8rem;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        button:hover, button:focus {
+            background-color: var(--cor-primaria-escura);
+            transform: scale(1.03);
+            outline: 2px solid var(--cor-primaria-escura);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        caption {
+            font-weight: 600;
+            padding: 0.5rem;
+            text-align: left;
+        }
+        th {
+            background-color: var(--cor-tabela-header);
+            text-align: left;
+            padding: 0.9rem;
+            color: var(--cor-texto);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        td {
+            padding: 0.8rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        tr:hover {
+            background-color: #f1f5f9;
+        }
+        body.dark tr:hover {
+            background-color: #334155;
+        }
+
+        .delete-btn {
+            background-color: var(--cor-perigo);
+            border: none;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            color: white;
+            font-weight: 600;
+            border-radius: 6px;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        .delete-btn:hover, .delete-btn:focus {
+            background-color: var(--cor-perigo-escura);
+            transform: scale(1.05);
+            outline: 2px solid var(--cor-perigo-escura);
+        }
+        .delete-btn:disabled {
+            background-color: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .error-message {
+            color: var(--cor-perigo);
+            font-size: 0.9rem;
+            margin-top: 0.2rem;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+
+        footer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1rem;
+            background-color: var(--cor-fundo);
+            border-top: 1px solid var(--cor-borda);
+        }
+        body.dark footer {
+            background-color: var(--cor-fundo);
+            border-top: 1px solid var(--cor-borda);
+        }
+        #logout-btn {
+            background-color: var(--cor-primaria);
+            color: white;
+            font-weight: 600;
+            border: none;
+            border-radius: 6px;
+            padding: 0.8rem 2rem;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            margin-top: 0.5rem;
+        }
+        #logout-btn:hover, #logout-btn:focus {
+            background-color: var(--cor-primaria-escura);
+            transform: scale(1.03);
+            outline: 2px solid var(--cor-primaria-escura);
+        }
+
+        @media (max-width: 768px) {
+            main {
+                padding: 1.5rem 5%;
+            }
+            header h1 {
+                font-size: 1.5rem;
+            }
+            nav {
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header role="banner">
+        <h1>Gerenciamento de Usuários</h1>
+        <button id="toggle-theme" aria-label="Alternar para modo escuro">🌙</button>
+    </header>
+
+    <nav role="navigation" aria-label="Menu principal">
+        <a href="inicio.html">Início</a>
+        <a href="cadastro-residentes.html">Residentes</a>
+        <a href="monitoramento-saude.html">Saúde</a>
+        <a href="atividades.html">Atividades</a>
+        <a href="relatorio-cuidado.html">Relatórios</a>
+        <a href="agenda.html">Agenda</a>
+        <a href="usuario-1.html" aria-current="page">Usuários</a>
+    </nav>
+
+    <main role="main">
+        <section id="users" aria-labelledby="users-heading">
+            <h2 id="users-heading">Cadastro de Usuários</h2>
+            <form id="userForm" aria-describedby="form-error">
+                <label for="user_name">Nome <span aria-hidden="true">*</span></label>
+                <input type="text" id="user_name" required aria-required="true" aria-describedby="name-error">
+                <span id="name-error" class="error-message"></span>
+
+                <label for="user_email">E-mail <span aria-hidden="true">*</span></label>
+                <input type="email" id="user_email" required aria-required="true" aria-describedby="email-error">
+                <span id="email-error" class="error-message"></span>
+
+                <label for="role">Função <span aria-hidden="true">*</span></label>
+                <select id="role" required aria-required="true" aria-describedby="role-error">
+                    <option value="">Selecione...</option>
+                    <option value="Administrador">Administrador</option>
+                    <option value="Cuidador">Cuidador</option>
+                    <option value="Médico">Médico</option>
+                    <option value="Familiar">Familiar</option>
+                </select>
+                <span id="role-error" class="error-message"></span>
+
+                <button type="submit" aria-label="Cadastrar usuário">Cadastrar</button>
+            </form>
+            <div id="form-error" role="alert" aria-live="polite" class="sr-only"></div>
+            <h3>Lista de Usuários</h3>
+            <table id="userList">
+                <caption>Lista de usuários cadastrados</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Nome</th>
+                        <th scope="col">E-mail</th>
+                        <th scope="col">Função</th>
+                        <th scope="col">Ação</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer role="contentinfo">
+        <p>&copy; Plataforma Lar de Idosos</p>
+        <button id="logout-btn" aria-label="Sair do sistema">Sair</button>
+    </footer>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+        import { getFirestore, collection, addDoc, onSnapshot, doc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyA3xik9ml_8E2lPIEpaLSbaRkpgLTR3pL4",
+            authDomain: "eterna-casa.firebaseapp.com",
+            projectId: "eterna-casa",
+            storageBucket: "eterna-casa.firebasestorage.app",
+            messagingSenderId: "1076915602624",
+            appId: "1:1076915602624:web:5b2048dacbd44549611925",
+            measurementId: "G-TL11ME08LR"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+        const db = getFirestore(app);
+
+        // Função para excluir usuário
+        async function excluirUsuario(usuarioId) {
+            if (!confirm(`Tem certeza que deseja excluir este usuário?`)) return;
+            try {
+                document.querySelectorAll('.delete-btn').forEach(button => button.disabled = true);
+                await deleteDoc(doc(db, 'usuarios', usuarioId));
+                document.getElementById('form-error').textContent = 'Usuário excluído com sucesso.';
+                document.getElementById('form-error').classList.remove('sr-only');
+            } catch (error) {
+                console.error('Erro ao excluir usuário:', error);
+                document.getElementById('form-error').textContent = 'Erro ao excluir usuário: ' + error.message;
+                document.getElementById('form-error').classList.remove('sr-only');
+            } finally {
+                document.querySelectorAll('.delete-btn').forEach(button => button.disabled = false);
+            }
+        }
+
+        // Função para cadastrar e carregar usuários
+        document.getElementById('userForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const nome = document.getElementById('user_name').value.trim();
+            const email = document.getElementById('user_email').value.trim();
+            const funcao = document.getElementById('role').value;
+            const criadoPor = 'user_id_placeholder'; // Substituir pelo ID do usuário autenticado
+
+            const nameError = document.getElementById('name-error');
+            const emailError = document.getElementById('email-error');
+            const roleError = document.getElementById('role-error');
+            const formError = document.getElementById('form-error');
+
+            nameError.textContent = '';
+            emailError.textContent = '';
+            roleError.textContent = '';
+            formError.textContent = '';
+            formError.classList.add('sr-only');
+
+            let hasError = false;
+            if (!nome) {
+                nameError.textContent = 'O campo Nome é obrigatório.';
+                document.getElementById('user_name').focus();
+                hasError = true;
+            }
+            if (!email) {
+                emailError.textContent = 'O campo E-mail é obrigatório.';
+                document.getElementById('user_email').focus();
+                hasError = true;
+            }
+            if (!funcao) {
+                roleError.textContent = 'O campo Função é obrigatório.';
+                document.getElementById('role').focus();
+                hasError = true;
+            }
+            if (hasError) return;
+
+            const usuario = { nome, email, funcao, criadoPor, criadoEm: new Date().toISOString() };
+            try {
+                await addDoc(collection(db, 'usuarios'), usuario);
+                document.getElementById('userForm').reset();
+                formError.textContent = 'Usuário cadastrado com sucesso.';
+                formError.classList.remove('sr-only');
+            } catch (error) {
+                console.error('Erro ao cadastrar usuário:', error);
+                formError.textContent = 'Erro ao cadastrar usuário: ' + error.message;
+                formError.classList.remove('sr-only');
+            }
+        });
+
+        async function carregarUsuarios() {
+            try {
+                onSnapshot(collection(db, 'usuarios'), async (snapshot) => {
+                    const lista = document.getElementById('userList').querySelector('tbody');
+                    lista.innerHTML = '';
+                    for (const doc of snapshot.docs) {
+                        const data = doc.data();
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td>${data.nome || 'N/A'}</td>
+                            <td>${data.email || 'N/A'}</td>
+                            <td>${data.funcao || 'N/A'}</td>
+                            <td><button class="delete-btn" data-id="${doc.id}" aria-label="Excluir usuário ${data.nome || 'N/A'}">Excluir</button></td>
+                        `;
+                        lista.appendChild(row);
+                    }
+                    document.querySelectorAll('.delete-btn').forEach(button => {
+                        const newButton = button.cloneNode(true);
+                        button.replaceWith(newButton);
+                        newButton.addEventListener('click', () => excluirUsuario(newButton.getAttribute('data-id')));
+                        newButton.addEventListener('keydown', (e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                                e.preventDefault();
+                                excluirUsuario(newButton.getAttribute('data-id'));
+                            }
+                        });
+                    });
+                }, (error) => {
+                    console.error('Erro ao carregar usuários:', error);
+                    document.getElementById('form-error').textContent = 'Erro ao carregar usuários: ' + error.message;
+                    document.getElementById('form-error').classList.remove('sr-only');
+                });
+            } catch (error) {
+                console.error('Erro ao acessar usuários:', error);
+                document.getElementById('form-error').textContent = 'Erro ao acessar usuários: ' + error.message;
+                document.getElementById('form-error').classList.remove('sr-only');
+            }
+        }
+
+        // Inicializar carregamento de dados
+        carregarUsuarios();
+
+        // Tema
+        const toggleButton = document.getElementById('toggle-theme');
+
+        // Função para alternar tema dark
+        function alternarTema() {
+            const isDark = document.body.classList.toggle('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            toggleButton.textContent = isDark ? '☀️' : '🌙';
+            toggleButton.setAttribute('aria-label', isDark ? 'Alternar para modo claro' : 'Alternar para modo escuro');
+        }
+
+        // Carregar tema salvo do localStorage ao carregar a página
+        window.addEventListener('load', () => {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark');
+                toggleButton.textContent = '☀️';
+                toggleButton.setAttribute('aria-label', 'Alternar para modo claro');
+            }
+        });
+
+        // Event listeners para o botão de toggle no header
+        toggleButton.addEventListener('click', alternarTema);
+        toggleButton.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                alternarTema();
+            }
+        });
+
+        // Funcionalidade de logout
+        const logoutButton = document.getElementById('logout-btn');
+        logoutButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.location.href = 'usuario1.0.html';
+        });
+        logoutButton.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                window.location.href = 'usuario1.0.html';
+            }
+        });
+    </script>
+</body>
+</html>

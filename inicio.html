@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Início - Eterna Casa</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap');
+
+        :root {
+            --fonte-principal: 'Inter', sans-serif;
+            --fonte-titulo: 'Poppins', sans-serif;
+            --cor-fundo: #f8fafc;
+            --cor-texto: #1a202c;
+            --cor-primaria: #1e40af;
+            --cor-primaria-escura: #1e3a8a;
+            --cor-secundaria: #1e3a8a;
+            --cor-nav: #1e293b;
+            --cor-hover: #3b82f6;
+            --cor-borda: #cbd5e1;
+            --cor-tabela-header: #d1d5db;
+            --cor-perigo: #dc2626;
+            --cor-perigo-escura: #b91c1c;
+        }
+
+        body {
+            font-family: var(--fonte-principal);
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            line-height: 1.6;
+            transition: background 0.3s, color 0.3s;
+            margin: 0;
+        }
+
+        body.dark {
+            --cor-fundo: #0f172a;
+            --cor-texto: #e2e8f0;
+            --cor-primaria: #4f46e5;
+            --cor-primaria-escura: #3730a3;
+            --cor-secundaria: #a5b4fc;
+            --cor-nav: #1e293b;
+            --cor-hover: #60a5fa;
+            --cor-borda: #334155;
+            --cor-tabela-header: #374151;
+            --cor-perigo: #f87171;
+            --cor-perigo-escura: #dc2626;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--cor-secundaria), var(--cor-primaria));
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-family: var(--fonte-titulo);
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin: 0;
+        }
+
+        #toggle-theme {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            color: white;
+            font-size: 1.2rem;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        #toggle-theme:hover, #toggle-theme:focus {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(20deg);
+            outline: 2px solid #fff;
+        }
+
+        nav {
+            background-color: var(--cor-nav);
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            padding: 0.8rem 0;
+        }
+        nav a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem;
+            transition: color 0.3s, transform 0.2s;
+        }
+        nav a:hover, nav a:focus {
+            color: var(--cor-hover);
+            transform: scale(1.05);
+            outline: 2px solid var(--cor-hover);
+        }
+
+        main {
+            padding: 2rem 10%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .profile-section {
+            background: var(--cor-nav);
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+        .profile-section img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #000;
+        }
+        .profile-info {
+            flex-grow: 1;
+            margin-left: 1rem;
+            color: #e2e8f0;
+        }
+
+        .quick-access {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            width: 20%;
+            float: left;
+            margin-right: 2rem;
+        }
+        body.dark .quick-access {
+            background: #1e293b;
+        }
+        .quick-access h3 {
+            font-family: var(--fonte-titulo);
+            color: var(--cor-primaria);
+            margin-top: 0;
+        }
+        .quick-access a {
+            display: block;
+            color: var(--cor-texto);
+            text-decoration: none;
+            margin: 0.5rem 0;
+            transition: color 0.3s, transform 0.2s;
+        }
+        .quick-access a:hover, .quick-access a:focus {
+            color: var(--cor-hover);
+            transform: translateX(5px);
+            outline: 2px solid var(--cor-hover);
+        }
+
+        .description {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            display: flex;
+            align-items: flex-start;
+            min-height: 300px;
+        }
+        body.dark .description {
+            background: #1e293b;
+        }
+        .description p {
+            color: var(--cor-texto);
+            line-height: 1.5;
+            flex: 2;
+            margin-right: 1rem;
+        }
+        .image-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .image-container img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        footer {
+            background: var(--cor-nav);
+            padding: 1rem;
+            text-align: center;
+            color: #e2e8f0;
+            margin-top: 2rem;
+        }
+        footer a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        footer a:hover, footer a:focus {
+            color: var(--cor-hover);
+            outline: 2px solid var(--cor-hover);
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+
+        #acessibilidade-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--cor-primaria);
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            padding: 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            z-index: 9999;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        #acessibilidade-btn:hover, #acessibilidade-btn:focus {
+            background-color: var(--cor-primaria-escura);
+            transform: scale(1.1);
+            outline: 2px solid var(--cor-primaria-escura);
+        }
+
+        #acessibilidade-menu {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            background: white;
+            border: 2px solid var(--cor-primaria);
+            border-radius: 10px;
+            padding: 10px;
+            display: none;
+            z-index: 10000;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+        }
+        body.dark #acessibilidade-menu {
+            background: #1e293b;
+        }
+        #acessibilidade-menu button {
+            display: block;
+            width: 130px;
+            margin: 5px auto;
+            padding: 8px;
+            border: none;
+            border-radius: 6px;
+            background-color: var(--cor-primaria);
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        #acessibilidade-menu button:hover, #acessibilidade-menu button:focus {
+            background-color: var(--cor-primaria-escura);
+            transform: scale(1.03);
+            outline: 2px solid var(--cor-primaria-escura);
+        }
+
+        @media (max-width: 768px) {
+            main {
+                padding: 1.5rem 5%;
+            }
+            header h1 {
+                font-size: 1.5rem;
+            }
+            nav {
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+            .quick-access {
+                width: 100%;
+                float: none;
+                margin-bottom: 1rem;
+            }
+            .description {
+                margin-left: 0;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header role="banner">
+        <h1>Eterna Casa</h1>
+        <button id="toggle-theme" aria-label="Alternar para modo escuro">🌙</button>
+    </header>
+
+    <nav role="navigation" aria-label="Menu principal">
+        <a href="inicio.html" aria-current="page">Início</a>
+        <a href="cadastro-residentes.html">Residentes</a>
+        <a href="monitoramento-saude.html">Saúde</a>
+        <a href="atividades.html">Atividades</a>
+        <a href="relatorio-cuidado.html">Relatórios</a>
+        <a href="agenda.html">Agenda</a>
+        <a href="usuario-1.html">Usuários</a>
+    </nav>
+
+    <main role="main">
+        <section class="profile-section" aria-labelledby="profile-heading">
+            <h2 id="profile-heading" class="sr-only">Perfil do Usuário</h2>
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACklEQVR4nGMAAQAABQABDQottAAAAABJRU5ErkJggg==" alt="Foto do perfil">
+            <div class="profile-info">
+                <strong>Administrador</strong>
+            </div>
+        </section>
+
+        <section class="quick-access" aria-labelledby="quick-access-heading">
+            <h3 id="quick-access-heading">Acesso Rápido</h3>
+            <a href="#" aria-label="Ver lista de remédios">Ver remédios</a> <!-- TODO: Atualizar com o link correto -->
+            <a href="agenda.html" aria-label="Agendar consultas">Agendar consultas</a>
+        </section>
+
+        <section class="description" aria-labelledby="description-heading">
+            <h2 id="description-heading" class="sr-only">Descrição da Casa Eterna</h2>
+            <p>Eterna Casa, o lar de idosos feito para acolher com carinho e respeito. Aqui, cada canto foi preparado para oferecer conforto, cuidado e segurança, mas também alegria e afeto. Valorizamos a história de cada morador e celebramos suas conquistas, criando um ambiente familiar onde ninguém se sente sozinho. Nosso maior propósito é ser um lar cheio de vida, dignidade e amor para todos que aqui vivem.</p>
+            <div class="image-container">
+                <img src="C:\Users\Carlos\Desktop\projeto.novo.css\Captura de tela 2025-10-21 200801.png" alt="Imagem da Casa Eterna">
+            </div>
+        </section>
+    </main>
+
+    <footer role="contentinfo">
+        <a href="usuario1.0.html" id="logout-btn" aria-label="Sair do sistema">Sair</a>
+    </footer>
+
+    <div id="acessibilidade-btn" role="button" aria-label="Opções de acessibilidade" tabindex="0">💅🏻</div>
+    <div id="acessibilidade-menu" role="menu">
+        <button role="menuitem" aria-label="Aumentar tamanho da fonte">A+</button>
+        <button role="menuitem" aria-label="Diminuir tamanho da fonte">A-</button>
+        <button role="menuitem" aria-label="Alternar modo de alto contraste">Contraste</button>
+        <button role="menuitem" aria-label="Ativar leitor de texto">🔊 Ler Texto</button>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+        import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyA3xik9ml_8E2lPIEpaLSbaRkpgLTR3pL4",
+            authDomain: "eterna-casa.firebaseapp.com",
+            projectId: "eterna-casa",
+            storageBucket: "eterna-casa.firebasestorage.app",
+            messagingSenderId: "1076915602624",
+            appId: "1:1076915602624:web:5b2048dacbd44549611925",
+            measurementId: "G-TL11ME08LR"
+        };
+
+        // Initialize Firebase
+        try {
+            const app = initializeApp(firebaseConfig);
+            const analytics = getAnalytics(app);
+            const db = getFirestore(app);
+        } catch (error) {
+            console.error('Erro ao inicializar Firebase:', error);
+        }
+
+        // Acessibilidade e Tema
+        const btn = document.getElementById('acessibilidade-btn');
+        const menu = document.getElementById('acessibilidade-menu');
+        const toggleButton = document.getElementById('toggle-theme');
+        const logoutButton = document.getElementById('logout-btn');
+        let tamanhoFonte = 100;
+
+        // Função para alternar tema dark
+        function alternarTema() {
+            try {
+                const isDark = document.body.classList.toggle('dark');
+                localStorage.setItem('theme', isDark ? 'dark' : 'light');
+                toggleButton.textContent = isDark ? '☀️' : '🌙';
+                toggleButton.setAttribute('aria-label', isDark ? 'Alternar para modo claro' : 'Alternar para modo escuro');
+            } catch (error) {
+                console.error('Erro ao alternar tema:', error);
+            }
+        }
+
+        // Aplicar tema salvo imediatamente
+        try {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark');
+                toggleButton.textContent = '☀️';
+                toggleButton.setAttribute('aria-label', 'Alternar para modo claro');
+            }
+        } catch (error) {
+            console.error('Erro ao carregar tema salvo:', error);
+        }
+
+        // Carregar tema salvo ao carregar a página (redundância para garantir)
+        window.addEventListener('load', () => {
+            try {
+                const savedTheme = localStorage.getItem('theme');
+                if (savedTheme === 'dark' && !document.body.classList.contains('dark')) {
+                    document.body.classList.add('dark');
+                    toggleButton.textContent = '☀️';
+                    toggleButton.setAttribute('aria-label', 'Alternar para modo claro');
+                }
+            } catch (error) {
+                console.error('Erro no listener de load do tema:', error);
+            }
+        });
+
+        // Event listeners para o botão de toggle no header
+        toggleButton.addEventListener('click', alternarTema);
+        toggleButton.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                alternarTema();
+            }
+        });
+
+        // Event listener para o botão de logout
+        logoutButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.location.href = 'usuario1.0.html';
+        });
+        logoutButton.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                window.location.href = 'usuario1.0.html';
+            }
+        });
+
+        btn.addEventListener('click', () => {
+            menu.style.display = menu.style.display === 'none' || menu.style.display === '' ? 'block' : 'none';
+        });
+
+        btn.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                menu.style.display = menu.style.display === 'none' || menu.style.display === '' ? 'block' : 'none';
+            }
+        });
+
+        function aumentarFonte() {
+            tamanhoFonte += 10;
+            document.body.style.fontSize = tamanhoFonte + '%';
+        }
+
+        function diminuirFonte() {
+            if (tamanhoFonte > 80) tamanhoFonte -= 10;
+            document.body.style.fontSize = tamanhoFonte + '%';
+        }
+
+        function lerTexto() {
+            const texto = document.querySelector('main').innerText;
+            const fala = new SpeechSynthesisUtterance(texto);
+            fala.lang = 'pt-BR';
+            window.speechSynthesis.speak(fala);
+        }
+
+        // Associar funções aos botões de acessibilidade
+        document.querySelectorAll('#acessibilidade-menu button').forEach((button, index) => {
+            button.addEventListener('click', () => {
+                if (index === 0) aumentarFonte();
+                else if (index === 1) diminuirFonte();
+                else if (index === 2) alternarTema();
+                else if (index === 3) lerTexto();
+            });
+            button.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    if (index === 0) aumentarFonte();
+                    else if (index === 1) diminuirFonte();
+                    else if (index === 2) alternarTema();
+                    else if (index === 3) lerTexto();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
